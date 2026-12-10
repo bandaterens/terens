@@ -1,0 +1,60 @@
+# Publica o site da Teréns no GitHub Pages (https://bandaterens.github.io/terens/) a cada push na main.
+# Compila o site final (modo publicacao: recusa qualquer pendência), verifica e publica saida/publicacao
+# com as actions oficiais do GitHub Pages, fixadas por commit (a versão está no comentário).
+# Permissões mínimas: a compilação só lê o repositório; só o job de publicação pode escrever no Pages.
+# Sem configure-pages: ele consultaria a API do Pages (exigiria permissão a mais) e o site não usa o
+# endereço base que ele fornece, porque todos os caminhos são relativos.
+# Os originais das fotos não estão no repositório: a compilação usa os derivados já reduzidos de
+# midia/gerado/ e as liberações de midia/liberacoes.csv (decisão 0011).
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Compilar o site final
+        run: node scripts/construir.mjs --modo publicacao
+
+      - name: Verificar o site final
+        run: node scripts/verificar.mjs --modo publicacao
+
+      - name: Empacotar o site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: saida/publicacao
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: publicar
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

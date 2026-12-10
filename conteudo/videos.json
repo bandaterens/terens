@@ -1,13 +1,13 @@
 {
   "revisao": {
-    "aprovado_por": null,
-    "em": null,
-    "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui."
+    "aprovado_por": "Wallancy Raniery",
+    "em": "2026-12-10",
+    "nota": "Publicação no GitHub Pages pedida por Wallancy Raniery em 10/12/2026, com o conteúdo da prévia revisada."
   },
   "titulo": {
     "status": "aprovado",
     "fonte": "[YT]",
-    "texto": "Ouvir"
+    "texto": "Música"
   },
   "destaque": {
     "status": "aprovado",
@@ -67,13 +67,13 @@
   "capa": {
     "id": "capa-ouvir",
     "status": "aprovado",
-    "fonte": "foto 06 (voz e violão sob luz vermelha), decorativa",
-    "midia": "g-voz-violao-vermelho",
-    "alt": "Cantor tocando violão sob luz vermelha e azul"
+    "fonte": "midia/capa-aqui.jpg (Gabriel na percussão diante do cobogó iluminado), decorativa",
+    "midia": "c-capa-aqui",
+    "alt": "Gabriel de Oliveira cantando na percussão, diante de uma parede vazada cheia de luz"
   },
   "privacidade": {
-    "status": "aprovado",
-    "fonte": "T04 final: informação de privacidade discreta",
+    "status": "fora",
+    "fonte": "informação de privacidade do player",
     "texto": "O YouTube só é acessado quando um vídeo é tocado."
   }
 }

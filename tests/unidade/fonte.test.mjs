@@ -29,7 +29,8 @@ test('toda fonte distribuída tem licença ao lado', () => {
   }
 });
 
-test('logotipos SVG sem texto, fontes, imagens embutidas ou scripts', () => {
+// Os SVGs ficam só no computador (fora do Git até a aprovação visual); numa cópia limpa não há o que conferir.
+test('logotipos SVG sem texto, fontes, imagens embutidas ou scripts', { skip: !fs.existsSync(path.join(RAIZ, 'src/marca')) && 'logotipos ausentes (ficam fora do repositório)' }, () => {
   for (const f of listar('src/marca').filter((x) => x.endsWith('.svg'))) {
     const s = ler(f);
     assert.ok(!/<text|<image|font-family|@font-face|<script|\son\w+=|href=/i.test(s), f);
@@ -39,7 +40,9 @@ test('logotipos SVG sem texto, fontes, imagens embutidas ou scripts', () => {
 
 test('.gitignore protege originais, saídas, ambientes e materiais privados', () => {
   const g = ler('.gitignore');
-  for (const p of ['/saida/', '/midia/gerado/', '*.zip', '/.venv/', '/node_modules/', 'INVENTARIO*.md', '/relatorios/', '.env']) assert.ok(g.includes(p), p);
+  for (const p of ['/saida/', '/midia/*.jpg', '/referencias/', '*.zip', '/.venv/', '/node_modules/', 'INVENTARIO*.md', '/relatorios/', '.env']) assert.ok(g.includes(p), p);
+  // Decisão 0011: os derivados WebP de fotos liberadas entram no Git (o GitHub Pages compila sem os originais).
+  assert.ok(!/^\/midia\/gerado\/$/m.test(g), 'midia/gerado/ versionado');
 });
 
 test('nenhum comentário de terceiro no repositório', () => {

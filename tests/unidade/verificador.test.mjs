@@ -40,7 +40,7 @@ test('acusa recurso inexistente, host externo não permitido e endereço antigo'
   assert.match(e, /endereço antigo/);
 });
 test('acusa conteúdo pendente que vazou para a prévia', () => {
-  assert.match(previaAlterada((h) => h.replace('</main>', '<p>A gente faz o contrário: leva os nossos trens pra onde tiver gente querendo cantar junto.</p></main>')), /conteúdo pendente publicado: origem-do-nome\.json/);
+  assert.match(previaAlterada((h) => h.replace('</main>', '<p>O YouTube só é acessado quando um vídeo é tocado.</p></main>')), /conteúdo fora publicado: videos\.json/);
   assert.match(previaAlterada((h) => h.replace('</main>', '<p>Projeto pela Lei Aldir Blanc durante a pandemia.</p></main>')), /histórico interno na página/);
 });
 test('acusa ausência do skip link e do main', () => {

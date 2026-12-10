@@ -1,12 +1,25 @@
 @layer componentes {
+  /* Botões fortes: pílula amarela que brilha; a versão em linha é de vidro. */
   .botao {
-    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-    min-height: 3rem; padding: .75rem 1.4rem; border-radius: var(--raio); border: 2px solid currentColor;
-    font-weight: 700; text-decoration: none; cursor: pointer;
-    transition: background-color var(--duracao), color var(--duracao);
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .75rem 1.5rem;
+    border: 1px solid var(--amarelo); border-radius: 999px; background: var(--amarelo); color: var(--grafite-noite);
+    font: 700 var(--t2)/1 var(--fonte-texto); text-decoration: none; cursor: pointer;
+    box-shadow: 0 .9rem 2.25rem -1rem color-mix(in srgb, var(--amarelo) 65%, transparent);
+    transition: transform .25s var(--suave), box-shadow .25s var(--suave), background-color .25s;
   }
-  .botao--principal { background: var(--amarelo); color: var(--grafite); border-color: var(--amarelo); }
-  .botao--principal:hover { background: var(--papel); border-color: var(--papel); }
-  .botao--secundario { color: var(--papel); border-color: color-mix(in srgb, var(--papel) 55%, transparent); }
-  .botao--secundario:hover { border-color: var(--papel); }
+  .botao:hover { transform: translateY(-1px); box-shadow: 0 1.1rem 2.75rem -1rem color-mix(in srgb, var(--amarelo) 85%, transparent); }
+  .botao:active { transform: translateY(1px) scale(.98); }
+  .botao--linha {
+    background: color-mix(in srgb, var(--grafite-fundo) 35%, transparent); color: var(--papel);
+    border-color: color-mix(in srgb, var(--papel) 55%, transparent); box-shadow: none;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .botao--linha:hover { border-color: var(--papel); box-shadow: none; }
+  .botao-redondo {
+    display: inline-grid; place-items: center; width: 3rem; height: 3rem; padding: 0;
+    border: 1px solid var(--linha); border-radius: 50%; color: var(--papel); font: 400 var(--t3)/1 var(--fonte-texto);
+    background: color-mix(in srgb, var(--grafite-fundo) 45%, transparent); cursor: pointer; box-shadow: var(--realce);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .botao-redondo:hover { border-color: var(--papel); }
 }

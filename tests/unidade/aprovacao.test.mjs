@@ -24,15 +24,25 @@ test('validação acusa status inválido, mídia inexistente e imagem sem alt', 
   assert.match(erros, /imagem sem texto alternativo/);
 });
 
-test('acervo: autorização concedida exige crédito público', () => {
+test('acervo: foto liberada sem crédito é válida; o rodapé só mostra créditos confirmados', { skip: SEM_MIDIA }, () => {
   const p = copiaProjeto();
-  p.acervo.get('seu-bento-2026').autorizacao = 'concedida';
-  assert.match(validarProjeto(p).join('\n'), /seu-bento-2026: autorização concedida sem crédito público/);
+  assert.equal(p.acervo.get('seu-bento-2026').autorizacao, 'concedida');
+  assert.equal(p.acervo.get('seu-bento-2026').credito_publico, '');
+  assert.deepEqual(validarProjeto(p), []);
+  const dir = pastaTemporaria('creditos');
+  construir({ modo: 'previa', projeto: p, saida: dir, silencioso: true });
+  const h = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(h.includes('banda-seu-bento-2026'), 'foto liberada aparece');
+  assert.ok(!/rodape__creditos|crédito pendente/.test(h), 'sem crédito confirmado, sem linha de créditos');
 });
 
 test('prévia omite pendentes e mídias sem autorização, sem falhar', { skip: SEM_MIDIA }, () => {
+  const p = copiaProjeto();
+  for (const l of p.acervoLinhas) if (l.tipo === 'foto') l.autorizacao = 'pendente'; // simula fotos ainda sem liberação
+  for (const id of ['espaco-goma', 'picoos']) p.conteudo.lugares.lista.find((l) => l.id === id).status = 'pendente';
+  p.conteudo['origem-do-nome'].complemento.status = 'pendente';
   const dir = pastaTemporaria('previa');
-  const r = construir({ modo: 'previa', saida: dir, silencioso: true });
+  const r = construir({ modo: 'previa', projeto: p, saida: dir, silencioso: true });
   const h = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
   assert.ok(r.omitidos.some((o) => o.onde === 'banda.foto' && /autorização pendente/.test(o.motivo)), 'foto da banda omitida por falta de autorização');
   assert.ok(r.omitidos.some((o) => o.onde === 'lugares.lista[espaco-goma]'));
@@ -40,18 +50,22 @@ test('prévia omite pendentes e mídias sem autorização, sem falhar', { skip: 
   assert.ok(!h.includes('leva os nossos trens'), 'texto pendente omitido');
   assert.ok(!h.includes('banda-seu-bento-2026'));
   assert.ok(!fs.existsSync(path.join(dir, 'img')), 'nenhuma imagem sem autorização copiada');
-  assert.deepEqual(verificar({ modo: 'previa', dir }).erros, []);
+  assert.deepEqual(verificar({ modo: 'previa', dir, projeto: p }).erros, []);
 });
 
-test('publicação é recusada com o conteúdo atual e não deixa saída parcial', () => {
+test('publicação é recusada se houver pendência ou falta de revisão, e não deixa saída parcial', () => {
+  const p = copiaProjeto();
+  for (const id of ['espaco-goma', 'picoos']) p.conteudo.lugares.lista.find((l) => l.id === id).status = 'pendente';
+  p.conteudo['origem-do-nome'].complemento.status = 'pendente';
+  p.conteudo.galeria.revisao = { aprovado_por: null, em: null };
+  p.conteudo.site.marca.principal.status = 'aprovado';
   const dir = pastaTemporaria('pub');
   fs.writeFileSync(path.join(dir, 'lixo.txt'), 'x');
-  assert.throws(() => construir({ modo: 'publicacao', saida: dir, silencioso: true }), (e) => {
+  assert.throws(() => construir({ modo: 'publicacao', projeto: p, saida: dir, silencioso: true }), (e) => {
     const b = e.bloqueios.join('\n');
     assert.match(b, /sem revisão humana registrada/);
     assert.match(b, /lugares\.json lista\[picoos\]: conteúdo pendente/);
     assert.match(b, /origem-do-nome\.json complemento: conteúdo pendente/);
-    assert.match(b, /banda\.foto: mídia banda-seu-bento-2026: .*autorização pendente/);
     assert.match(b, /site\.marca\.principal: mídia logo-grafite/);
     return true;
   });
@@ -65,7 +79,8 @@ test('publicação passa quando tudo está revisado, decidido e autorizado (simu
     for (const { item } of itensComStatus(dados)) if (item.status === 'pendente') item.status = 'fora';
   }
   p.conteudo.site.endereco.status = 'fora';
-  for (const l of p.acervoLinhas) if (l.status === 'pendente') Object.assign(l, { status: 'aprovado', autorizacao: 'concedida', credito_publico: 'Crédito de Teste' });
+  for (const l of p.acervoLinhas) if (l.status === 'pendente') Object.assign(l, { status: 'aprovado', autorizacao: 'concedida' });
+  for (const l of p.acervoLinhas) if (l.tipo === 'foto') l.credito_publico = 'Crédito de Teste';
   const dir = pastaTemporaria('pub-ok');
   construir({ modo: 'publicacao', projeto: p, saida: dir, silencioso: true });
   const h = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
@@ -74,15 +89,17 @@ test('publicação passa quando tudo está revisado, decidido e autorizado (simu
   assert.deepEqual(verificar({ modo: 'publicacao', dir, projeto: p }).erros, []);
 });
 
-test('rascunho inclui pendentes marcados, mas nunca itens "fora"', { skip: SEM_MIDIA }, () => {
+test('rascunho inclui pendentes (sem nenhuma marca na tela), mas nunca itens "fora"', { skip: SEM_MIDIA }, () => {
   const p = copiaProjeto();
   p.conteudo.lugares.lista.find((l) => l.id === 'central-bar').status = 'fora';
+  p.conteudo.lugares.lista.find((l) => l.id === 'espaco-goma').status = 'pendente';
   const dir = pastaTemporaria('rasc');
   const r = construir({ modo: 'rascunho', projeto: p, saida: dir, silencioso: true });
   const h = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
   assert.ok(r.pendentesUsados.length > 0);
-  assert.ok(h.includes('class="pendente"'));
-  assert.ok(h.includes('faixa-rascunho'));
+  assert.ok(h.includes('Espaço Goma'), 'pendente incluído no rascunho local');
+  assert.ok(!/class="pendente"|faixa-rascunho|RASCUNHO/.test(h), 'missão artística: nenhuma marca de pendência ou de rascunho na tela');
+  assert.match(h, /<meta name="robots" content="noindex/);
   assert.ok(!h.includes('>Central Bar<'));
 });
 

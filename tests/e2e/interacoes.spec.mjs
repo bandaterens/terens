@@ -1,15 +1,27 @@
 import { test, expect } from '@playwright/test';
 import { PREVIA, RASCUNHO, prepararPagina } from './apoio.mjs';
 
-test('player: troca para iframe youtube-nocookie só após o clique', async ({ page }) => {
+test('player: nada toca sozinho; o iframe youtube-nocookie só vem com o clique em Ouvir', async ({ page }) => {
   const { externos } = await prepararPagina(page);
   await page.goto(PREVIA);
   await expect(page.locator('[data-player] iframe')).toHaveCount(0);
+  await expect(page.locator('.musica__titulo')).toHaveText('Aqui (um milhão de janelas)');
+  await page.waitForTimeout(1500);
   expect(externos).toEqual([]);
-  await page.locator('.faixa').nth(2).click();
-  const iframe = page.locator('[data-player] iframe');
-  await expect(iframe).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/Npuv47Q_D_0\?/);
-  await expect(page.locator('.faixa').nth(2)).toHaveAttribute('aria-current', 'true');
+  await page.locator('.player__ouvir').click();
+  await expect(page.locator('[data-player] iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/cRzBcLBtPjI\?/);
+  await page.locator('.faixa', { hasText: 'Minas Gerais' }).click();
+  await expect(page.locator('[data-player] iframe')).toHaveAttribute('src', /embed\/Npuv47Q_D_0\?/);
+  await expect(page.locator('.musica__titulo')).toHaveText('Minas Gerais');
+  await expect(page.locator('.faixa', { hasText: 'Minas Gerais' })).toHaveAttribute('aria-current', 'true');
+});
+
+test('"Ouvir" da abertura desce até a música e começa o vídeo', async ({ page }) => {
+  await prepararPagina(page);
+  await page.goto(PREVIA);
+  await page.locator('.abertura [data-ouvir]').click();
+  await expect(page.locator('[data-player] iframe')).toHaveAttribute('src', /embed\/cRzBcLBtPjI\?autoplay=1/);
+  await expect(page.locator('#musica')).toBeInViewport();
 });
 
 test('contato: monta a mensagem natural e abre a conversa do WhatsApp, sem enviar nada', async ({ page, context }) => {
@@ -36,41 +48,38 @@ test('contato: monta a mensagem natural e abre a conversa do WhatsApp, sem envia
   expect(externos).toEqual([]); // a página não acessou nada externo; a aba do WhatsApp foi bloqueada no teste
 });
 
-test('prévia não contém itens pendentes nem fotos sem autorização', async ({ page }) => {
+test('prévia: fotos liberadas aparecem; nada pendente, interno ou com o número à vista', async ({ page }) => {
   await page.goto(PREVIA);
-  await expect(page.locator('.pendente')).toHaveCount(0);
-  await expect(page.locator('img[src^="img/"]')).toHaveCount(0);
-  await expect(page.locator('#fotos')).toHaveCount(0);
-  await expect(page.getByText('Espaço Goma')).toHaveCount(0);
+  await expect(page.locator('.pendente, .faixa-rascunho')).toHaveCount(0);
+  await expect(page.locator('.janela')).toHaveCount(29);
+  await expect(page.getByText('Espaço Goma')).toHaveCount(1); // aprovado em 10/12/2026
+  await expect(page.locator('a[href*="facebook.com"]')).toHaveCount(0); // item "fora"
   await expect(page.getByText(/99857/)).toHaveCount(0);
+  await expect(page.getByText(/Um milhão de janelas/)).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 });
 
-test('rascunho: faixa de aviso, pendências marcadas e book com foto ampliada', async ({ page, isMobile }) => {
+test('fachada: janelas acendem ao entrar na tela; toque abre a foto inteira; setas e Esc', async ({ page, isMobile }) => {
   const { erros } = await prepararPagina(page);
-  await page.goto(RASCUNHO);
-  await expect(page.locator('.faixa-rascunho')).toBeVisible();
-  expect(await page.locator('.pendente').count()).toBeGreaterThan(0);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-  await expect(page.locator('.galeria__item')).toHaveCount(22);
-  await expect(page.locator('[data-filtro], .filtros, .galeria__legenda')).toHaveCount(0);
-  // Todas as fotos mantêm o texto alternativo.
-  expect(await page.locator('.galeria__img:not([alt]), .galeria__img[alt=""]').count()).toBe(0);
-  const contador = page.locator('[data-carrossel-contador]');
+  await page.goto(PREVIA);
+  const primeira = page.locator('.janela').first();
+  await expect(primeira).not.toHaveClass(/janela--acesa/); // ainda fora da tela: apagada
   await page.locator('#fotos').scrollIntoViewIfNeeded();
-  const inicial = await contador.textContent();
-  await page.locator('[data-carrossel-proxima]').click();
-  await expect(contador).not.toHaveText(inicial);
-  await page.locator('.galeria__item--centro a').click();
+  await expect(primeira).toHaveClass(/janela--acesa/);
+  // Proporção original: a janela tem a proporção do arquivo.
+  await expect.poll(() => page.locator('.janela__img').first().evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
+  const r = await page.locator('.janela__img').first().evaluate((i) => ({ tela: i.clientWidth / i.clientHeight, arquivo: i.naturalWidth / i.naturalHeight }));
+  expect(Math.abs(r.tela - r.arquivo)).toBeLessThan(0.02);
+  expect(await page.locator('.janela__img:not([alt]), .janela__img[alt=""]').count()).toBe(0);
+  await primeira.locator('a').click();
   const dialogo = page.locator('[data-ampliada]');
   await expect(dialogo).toBeVisible();
-  await expect(page.locator('[data-ampliada-legenda]')).toHaveText(/\d+ de 22/);
-  // Foto inteira: object-fit contain na versão grande.
   expect(await page.locator('[data-ampliada-img]').evaluate((i) => getComputedStyle(i).objectFit)).toBe('contain');
+  await expect(page.locator('[data-ampliada-posicao]')).toHaveText('Foto 1 de 29'); // só para leitores de tela
+  await expect(page.locator('[data-ampliada-posicao]')).toHaveClass(/visualmente-oculto/);
   if (!isMobile) {
-    const antes = await page.locator('[data-ampliada-legenda]').textContent();
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('[data-ampliada-legenda]')).not.toHaveText(antes);
+    await expect(page.locator('[data-ampliada-posicao]')).toHaveText('Foto 2 de 29');
     await page.keyboard.press('Escape');
   } else {
     await page.locator('[data-fechar]').click();
@@ -79,22 +88,61 @@ test('rascunho: faixa de aviso, pendências marcadas e book com foto ampliada', 
   expect(erros).toEqual([]);
 });
 
-test('book: teclado (setas) e arraste com o mouse movem as fotos', async ({ page, isMobile }) => {
+test('fachada: setas do teclado, botões e arraste com o mouse movem para o lado', async ({ page, isMobile }) => {
   test.skip(isMobile, 'teclado físico e mouse: perfil desktop');
-  await page.goto(RASCUNHO);
-  const lista = page.locator('[data-galeria]');
-  const contador = page.locator('[data-carrossel-contador]');
-  await lista.scrollIntoViewIfNeeded();
-  await lista.focus();
-  const a = await contador.textContent();
+  await page.goto(PREVIA);
+  const fachada = page.locator('[data-fachada]');
+  await fachada.scrollIntoViewIfNeeded();
+  const pos = () => fachada.evaluate((f) => f.scrollLeft);
+  await fachada.focus();
   await page.keyboard.press('ArrowRight');
-  await expect(contador).not.toHaveText(a);
-  const b = await contador.textContent();
-  const caixa = await lista.boundingBox();
-  await page.mouse.move(caixa.x + caixa.width * .7, caixa.y + caixa.height / 2);
+  await expect.poll(pos).toBeGreaterThan(100);
+  const a = await pos();
+  await page.locator('[data-fachada-proxima]').click();
+  await expect.poll(pos).toBeGreaterThan(a + 100);
+  await page.waitForTimeout(800); // deixa a rolagem suave do botão terminar
+  const b = await pos();
+  const caixa = await fachada.boundingBox();
+  await page.mouse.move(caixa.x + caixa.width * .2, caixa.y + caixa.height / 2);
   await page.mouse.down();
-  await page.mouse.move(caixa.x + caixa.width * .2, caixa.y + caixa.height / 2, { steps: 8 });
+  await page.mouse.move(caixa.x + caixa.width * .7, caixa.y + caixa.height / 2, { steps: 8 });
   await page.mouse.up();
-  await expect(contador).not.toHaveText(b);
+  await expect.poll(pos).toBeLessThan(b - 100);
   await expect(page.locator('[data-ampliada]')).toBeHidden(); // arrastar não abre a foto
+});
+
+test('abertura sem foto: TERÉNS no centro, um nome por vez, botões Ouvir e Chamar para tocar', async ({ page }) => {
+  await page.goto(PREVIA);
+  await expect(page.locator('.abertura img:not(.abertura__logo)')).toHaveCount(0);
+  await expect(page.locator('.abertura h1')).toBeVisible();
+  await expect(page.locator('.abertura .botao')).toHaveText(['Ouvir', 'Chamar para tocar']);
+  await expect(page.locator('.cabecalho__marca')).toBeHidden(); // o nome grande está à vista
+  await page.locator('#banda').scrollIntoViewIfNeeded();
+  const estreito = (page.viewportSize()?.width ?? 0) < 432;
+  if (!estreito) await expect(page.locator('.cabecalho__marca')).toBeVisible();
+  // Nenhum texto dentro das janelas.
+  const textos = await page.locator('.janela').evaluateAll((l) => l.map((i) => i.innerText.trim()).filter(Boolean));
+  expect(textos).toEqual([]);
+});
+
+test('por onde já passamos: a estrada acende as paradas conforme desce; o pedido é a última parada', async ({ page }) => {
+  await page.goto(PREVIA);
+  const paradas = page.locator('#shows .parada');
+  await expect(page.locator('#shows .jornada__estrada')).toHaveCount(1);
+  await expect(page.locator('#shows .parada__nome').first()).toHaveText('Sideral Café');
+  await expect(paradas.first()).toHaveClass(/parada--acesa/); // ponto de partida
+  await expect(paradas.nth(1)).not.toHaveClass(/parada--acesa/); // ainda longe: estrada por desenhar
+  await page.locator('#pedido').scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect(paradas.last()).toHaveClass(/parada--acesa/);
+  expect(await paradas.evaluateAll((l) => l.every((p) => p.classList.contains('parada--acesa')))).toBe(true);
+  await expect(paradas.last()).toHaveClass(/parada--pedido/);
+});
+
+test('movimento reduzido: arcos e paradas todos acesos e parados', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(PREVIA);
+  expect(await page.locator('#shows .parada').evaluateAll((l) => l.every((p) => p.classList.contains('parada--acesa')))).toBe(true);
+  await expect(page.locator('#fotos.fachada-noturna')).toHaveCount(0);
+  expect(await page.locator('.estrada__luz').evaluate((p) => parseFloat(getComputedStyle(p).strokeDashoffset))).toBeLessThan(1);
 });

@@ -1,5 +1,5 @@
 {
-  "revisao": { "aprovado_por": null, "em": null, "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui." },
+  "revisao": { "aprovado_por": "Wallancy Raniery", "em": "2026-12-10", "nota": "Publicação no GitHub Pages pedida por Wallancy Raniery em 10/12/2026, com o conteúdo da prévia revisada." },
   "palavra": { "status": "aprovado", "fonte": "post da banda [FB]", "texto": "te·réns", "classe": "substantivo masculino plural, do mineirês" },
   "definicoes": [
     { "id": "d1", "status": "aprovado", "fonte": "[FB]", "texto": "Conjunto de objetos que formam a bagagem de um viajante." },
@@ -7,6 +7,6 @@
     { "id": "d3", "status": "aprovado", "fonte": "[FB]", "texto": "Pertences." },
     { "id": "d4", "status": "aprovado", "fonte": "[FB]", "texto": "Nossa banda!" }
   ],
-  "referencia": { "status": "aprovado", "fonte": "[FB]; inventário: não reproduzir a letra", "texto": "O nome vem de uma canção de Alceu Valença sobre um amor que vai embora levando os seus teréns." },
-  "complemento": { "status": "pendente", "fonte": "texto autoral do protótipo v1, não revisado", "texto": "A gente faz o contrário: leva os nossos trens pra onde tiver gente querendo cantar junto." }
+  "referencia": { "status": "aprovado", "fonte": "[FB]; não reproduzir a letra (direitos autorais)", "texto": "O nome vem de uma canção de Alceu Valença sobre um amor que vai embora levando os seus teréns." },
+  "complemento": { "status": "aprovado", "fonte": "texto autoral da banda, revisado e aprovado por Wallancy Raniery em 10/12/2026", "texto": "A gente faz o contrário: leva os nossos trens pra onde tiver gente querendo cantar junto." }
 }

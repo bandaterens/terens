@@ -1,0 +1,817 @@
+{
+  "derivados": {
+    "abertura-alta": {
+      "arquivos": [
+        {
+          "altura": 1408,
+          "arquivo": "abertura-alta-900.webp",
+          "bytes": 98632,
+          "largura": 900,
+          "sha256": "8e2b510a82718aabcde69bbe3abe374c88ff7cb903b85be9d154eb6cb5b6cdd8"
+        }
+      ],
+      "cor": "#2F94B5",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f07",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "f51c6ec72a898321c9533e5a7996d785fface8d29fec1f7b6d2f97e8e0d0b395"
+    },
+    "abertura-larga": {
+      "arquivos": [
+        {
+          "altura": 800,
+          "arquivo": "abertura-larga-1200.webp",
+          "bytes": 91456,
+          "largura": 1200,
+          "sha256": "b98ba698ed2c03b51df0a521af3b5dcec85f0ba8b9638402815a83d5716869ae"
+        },
+        {
+          "altura": 1333,
+          "arquivo": "abertura-larga-2000.webp",
+          "bytes": 284824,
+          "largura": 2000,
+          "sha256": "bf23529a31f42ec4f139062967649ac5c74cc5d4ab311e2059c4bc949994454f"
+        }
+      ],
+      "cor": "#2D97BC",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f07",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "f51c6ec72a898321c9533e5a7996d785fface8d29fec1f7b6d2f97e8e0d0b395"
+    },
+    "banda-seu-bento-2026": {
+      "arquivos": [
+        {
+          "altura": 720,
+          "arquivo": "banda-seu-bento-2026-720.webp",
+          "bytes": 94422,
+          "largura": 720,
+          "sha256": "779e7220afae61a85c31dd389df937bf7145ea74ce0311e15d3bc71b87715773"
+        },
+        {
+          "altura": 1440,
+          "arquivo": "banda-seu-bento-2026-1440.webp",
+          "bytes": 200006,
+          "largura": 1440,
+          "sha256": "78cb764eaa8f67da98c61f6a9900f203ee21c4933c457927c5f5353e0431eef7"
+        }
+      ],
+      "cor": "#96635A",
+      "extensao_original": ".jpg",
+      "formato_original": "WEBP",
+      "origem": "seu-bento-2026",
+      "perfil_icc_original": "uRGB",
+      "sha256_origem": "6081122a699031ade6c3f06867ba24ea4951d49d98ea747c9998b0c6be971b40"
+    },
+    "c-capa-aqui": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "c-capa-aqui-640.webp",
+          "bytes": 46754,
+          "largura": 640,
+          "sha256": "f4630f815df0b00c1a518edfc208906333599602093810453570bb21739dc832"
+        },
+        {
+          "altura": 852,
+          "arquivo": "c-capa-aqui-1280.webp",
+          "bytes": 103744,
+          "largura": 1280,
+          "sha256": "f28dba5961ae79ab4e38ecbeb66a49ae180394648dfcad51f38a5cbb307eb018"
+        }
+      ],
+      "cor": "#A47659",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "capa-aqui",
+      "perfil_icc_original": null,
+      "sha256_origem": "afb52b1eabc8022e1c4d1f5bf324065e3e3fb8e0560be18ce1cca1418cf3903c"
+    },
+    "g-baixo-angulo": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-baixo-angulo-640.webp",
+          "bytes": 32960,
+          "largura": 640,
+          "sha256": "ce836ae75bda305a9dfe8a839ea485a93b637c9395cf9f941a2e0bfaa506a3c6"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-baixo-angulo-1280.webp",
+          "bytes": 79508,
+          "largura": 1280,
+          "sha256": "6970916952ca91118afe10b5dec7a82d038bceca0cba62ea00b0e9a2b231d432"
+        }
+      ],
+      "cor": "#AD8B6F",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f41",
+      "perfil_icc_original": null,
+      "sha256_origem": "df4186ead7e6f9a7492a269f5c421a1fe546d5011292efd0dde92d8e6642b1f2"
+    },
+    "g-baixo-casamento": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-baixo-casamento-640.webp",
+          "bytes": 33112,
+          "largura": 640,
+          "sha256": "51275c8edeb01bfd3a7f80d80933004de2d443561a702aad3d4c92a58960121c"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-baixo-casamento-1280.webp",
+          "bytes": 80048,
+          "largura": 1280,
+          "sha256": "37c9f092e1ffbe39eb1bcfc91d53f6724579a74033fcca79d6c32f12b56b3b4c"
+        }
+      ],
+      "cor": "#AF8869",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f24",
+      "perfil_icc_original": null,
+      "sha256_origem": "34f003a3241739586e7ec1535431e7da6c29b399dd0f453d3f1c09bebf54b137"
+    },
+    "g-baixo-palco": {
+      "arquivos": [
+        {
+          "altura": 960,
+          "arquivo": "g-baixo-palco-640.webp",
+          "bytes": 37822,
+          "largura": 640,
+          "sha256": "01a94455dad22f938e095a0c0a1effb0f680b5228c87598c75f1d1419def28e5"
+        },
+        {
+          "altura": 2400,
+          "arquivo": "g-baixo-palco-1600.webp",
+          "bytes": 168980,
+          "largura": 1600,
+          "sha256": "dbde27ac467ff7a46ec812bc2224eca43e616332a017f3f678b8a0bba879119a"
+        }
+      ],
+      "cor": "#5882A7",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f02",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "440689be053be9d3cb3c63bae09c8b8c00f829bb33921e76375c8f3529d7ba26"
+    },
+    "g-bateria": {
+      "arquivos": [
+        {
+          "altura": 962,
+          "arquivo": "g-bateria-640.webp",
+          "bytes": 57924,
+          "largura": 640,
+          "sha256": "71aab5d8089e8705a13506fa976fe30f012c84e1512a0ca4753544458d7d9d72"
+        },
+        {
+          "altura": 1280,
+          "arquivo": "g-bateria-852.webp",
+          "bytes": 85796,
+          "largura": 852,
+          "sha256": "45af795b8694fc21e4c0ae7f2d39e82f288820fd014783bccc43f75a605ac3af"
+        }
+      ],
+      "cor": "#9C755A",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f36",
+      "perfil_icc_original": null,
+      "sha256_origem": "4515099b717ecc0b26b36f676b4db3ead065d8ee35faabcb48f5e4e7fb67572c"
+    },
+    "g-bateria-frente": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-bateria-frente-640.webp",
+          "bytes": 31024,
+          "largura": 640,
+          "sha256": "98ad1ba85ad2047715bd70abe6a4a9389101397c40154ee93e56f5f1c3caf5eb"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-bateria-frente-1280.webp",
+          "bytes": 86748,
+          "largura": 1280,
+          "sha256": "46a1c7a281b7c0ef21c0639cb4be9f44a598c583b3f9d16eb433e9e02c6c8f26"
+        }
+      ],
+      "cor": "#B68E79",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f35",
+      "perfil_icc_original": null,
+      "sha256_origem": "bd6d97ad185aaaabef9a27af910847f98f4fb86cb4ed5ab6264f44c89c9c0e0e"
+    },
+    "g-bateria-pratos": {
+      "arquivos": [
+        {
+          "altura": 962,
+          "arquivo": "g-bateria-pratos-640.webp",
+          "bytes": 46574,
+          "largura": 640,
+          "sha256": "7274269dd184a372f17387da18784b403c38a2454b2a946abe360510209468e8"
+        },
+        {
+          "altura": 1280,
+          "arquivo": "g-bateria-pratos-852.webp",
+          "bytes": 69968,
+          "largura": 852,
+          "sha256": "456a7c9571d5fe2f96c2c40f121b3260454199ace65c17f8a1c517163102aa33"
+        }
+      ],
+      "cor": "#A97C56",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f31",
+      "perfil_icc_original": null,
+      "sha256_origem": "1d481d4008d782a9ed1932e4e6f39ffd5dba5e8624f17a5b73dabff0e19e26d2"
+    },
+    "g-casamento-pb": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-casamento-pb-640.webp",
+          "bytes": 42054,
+          "largura": 640,
+          "sha256": "5811d2e169ec9260e59a7235c109d20ae8242809c70e2b502863a78745619354"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-casamento-pb-1280.webp",
+          "bytes": 114036,
+          "largura": 1280,
+          "sha256": "03bf6d6dd7a03fd559817fd4c1627064363e41c5afe65f7ce6739ca8df28d560"
+        }
+      ],
+      "cor": "#B1B1B1",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f33",
+      "perfil_icc_original": null,
+      "sha256_origem": "b0edc743f3617f84e10fb4cdbaf47d859fb696c5475709e8a8054a3ea7a997fc"
+    },
+    "g-duo-casamento": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-duo-casamento-640.webp",
+          "bytes": 38832,
+          "largura": 640,
+          "sha256": "329165fa178518183fa7030f438a502b4deda9a3593c7781d5476caa700d109a"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-duo-casamento-1280.webp",
+          "bytes": 85198,
+          "largura": 1280,
+          "sha256": "7a16390c18c06e5907c7ec837f4a2ba8f2cca7a1fac16d5961c383993abc987c"
+        }
+      ],
+      "cor": "#9D785A",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f32",
+      "perfil_icc_original": null,
+      "sha256_origem": "87e9dd5fa17773bb415a4dcf4fd9e659e36ea7cd13e209a27fd90ca61e7e09ee"
+    },
+    "g-duo-cobogo": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-duo-cobogo-640.webp",
+          "bytes": 36718,
+          "largura": 640,
+          "sha256": "27486c9b8ffce5b526e318530c2a2a6c98c6d2d44cc0ed796c64045dd56b8565"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-duo-cobogo-1280.webp",
+          "bytes": 84640,
+          "largura": 1280,
+          "sha256": "949828e44cb80ac5ca4c5d9aa7d6312824b6bd2bee26c1b2512bc492cd1d2b84"
+        }
+      ],
+      "cor": "#A68164",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f29",
+      "perfil_icc_original": null,
+      "sha256_origem": "22e99dafb235b0a5b75f3895e0860bf3f436420af0b82c6294a1cbe49da65650"
+    },
+    "g-festa-bandeirinhas": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-festa-bandeirinhas-640.webp",
+          "bytes": 24960,
+          "largura": 640,
+          "sha256": "0e1bf7de202c50407c3f827a8ced985d04983eb545d10b8df8c99ff94760a1e4"
+        },
+        {
+          "altura": 851,
+          "arquivo": "g-festa-bandeirinhas-1280.webp",
+          "bytes": 62158,
+          "largura": 1280,
+          "sha256": "4be7ed2131bd93732f40755a6c099b6a225eef2168a57b5a49cd48b8acea2bb3"
+        }
+      ],
+      "cor": "#82643D",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f11",
+      "perfil_icc_original": null,
+      "sha256_origem": "8862e155cdb75106b06c716357cf67fc310b029687279819fe6da108c243e980"
+    },
+    "g-festa-escura": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-festa-escura-640.webp",
+          "bytes": 20522,
+          "largura": 640,
+          "sha256": "c24b7f46a4ef139760bf2f60136d28f64d8287ae22d2aac5cb5671667d2098fa"
+        },
+        {
+          "altura": 851,
+          "arquivo": "g-festa-escura-1280.webp",
+          "bytes": 62288,
+          "largura": 1280,
+          "sha256": "72bc17052ffaf93a0899a96317e55b2ba5d695ba6a0ca1e07e940286bd6c1a0f"
+        }
+      ],
+      "cor": "#898989",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f10",
+      "perfil_icc_original": null,
+      "sha256_origem": "0b0c0725a7635ad607c18cbc24c40da0ffe2a49b8bdac307529b74b93e79d2fc"
+    },
+    "g-festa-noite": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-festa-noite-640.webp",
+          "bytes": 18570,
+          "largura": 640,
+          "sha256": "acc9427661571716651d7367de6d560f9ef4250de315d41fba43d79025d2d732"
+        },
+        {
+          "altura": 851,
+          "arquivo": "g-festa-noite-1280.webp",
+          "bytes": 49878,
+          "largura": 1280,
+          "sha256": "7cc2e592253ceea8fe38ccd06fa99484423ef099c05b366f1a955a8ae091b3b3"
+        }
+      ],
+      "cor": "#9C5E35",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f13",
+      "perfil_icc_original": null,
+      "sha256_origem": "61c2a4a5770a595cdd47f5238dc564a042af16444364fca2813d596aca6eca39"
+    },
+    "g-festa-pb": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-festa-pb-640.webp",
+          "bytes": 24588,
+          "largura": 640,
+          "sha256": "a1fb70289ac28d54dee6424ca427d9d094081bc8e09b0633dfac50736c930c97"
+        },
+        {
+          "altura": 851,
+          "arquivo": "g-festa-pb-1280.webp",
+          "bytes": 64340,
+          "largura": 1280,
+          "sha256": "32845ff712733e7bc69e3d8eb741233589a2f8bbd4d3e4db5a5a69dc2758115a"
+        }
+      ],
+      "cor": "#898989",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f12",
+      "perfil_icc_original": null,
+      "sha256_origem": "d6aecea16896d84b05190a64a3c25fe8f2458d7893a72e7811d26c2a36e262b6"
+    },
+    "g-grupo-sorrindo": {
+      "arquivos": [
+        {
+          "altura": 480,
+          "arquivo": "g-grupo-sorrindo-640.webp",
+          "bytes": 44698,
+          "largura": 640,
+          "sha256": "6c4fe66c11633bc2d8f01f4c845f52df1cd0410f663d8b305e10d173abc60063"
+        },
+        {
+          "altura": 1200,
+          "arquivo": "g-grupo-sorrindo-1600.webp",
+          "bytes": 231670,
+          "largura": 1600,
+          "sha256": "35772e0e9374b0f417408fbead75e1dbe67a4f0727b54df1c650593e73f98984"
+        }
+      ],
+      "cor": "#B28163",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f20",
+      "perfil_icc_original": null,
+      "sha256_origem": "80e65d033adb784c59a53ebe33fc12771053714396f1d75c705bf92a5ac66001"
+    },
+    "g-guitarra-casamento": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-guitarra-casamento-640.webp",
+          "bytes": 30220,
+          "largura": 640,
+          "sha256": "ea3065c1e54a6417e24b392875e3a9f4090f40ed84cc9286c3ef03253f741906"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-guitarra-casamento-1280.webp",
+          "bytes": 70034,
+          "largura": 1280,
+          "sha256": "1682fac91e63b91eca9a9045b25c06908c215994db7326b7e16e3ec52a562cf4"
+        }
+      ],
+      "cor": "#927055",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f40",
+      "perfil_icc_original": null,
+      "sha256_origem": "97c31df2184b4aeb1c7b8c2b7aea9bf0e5f66fa86488976042efa227531b9826"
+    },
+    "g-guitarra-palco": {
+      "arquivos": [
+        {
+          "altura": 960,
+          "arquivo": "g-guitarra-palco-640.webp",
+          "bytes": 40296,
+          "largura": 640,
+          "sha256": "b5323ac87c3396cd5470b32ff70e86bb490744e6b741f7cf357ec3f85ffdf88b"
+        },
+        {
+          "altura": 2400,
+          "arquivo": "g-guitarra-palco-1600.webp",
+          "bytes": 177674,
+          "largura": 1600,
+          "sha256": "3f53621ae942183221253f1def605432cb7849e41edcfaf84d7aa867ee6a496c"
+        }
+      ],
+      "cor": "#78849B",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f04",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "aab544e981a1102b88a0656c641651898d197d6fc042ea19e4fdf60872e38d2d"
+    },
+    "g-guitarra-voz": {
+      "arquivos": [
+        {
+          "altura": 962,
+          "arquivo": "g-guitarra-voz-640.webp",
+          "bytes": 35992,
+          "largura": 640,
+          "sha256": "3c34de40705ec6e22100952bdda363b3f29cf403a21f310e092ddd0de2bb227f"
+        },
+        {
+          "altura": 1280,
+          "arquivo": "g-guitarra-voz-852.webp",
+          "bytes": 52560,
+          "largura": 852,
+          "sha256": "fa25ec7fead8fde3ac4da286f2b4b2fba5118c97e86bf5e99ffc5e767d2add42"
+        }
+      ],
+      "cor": "#9A7059",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f27",
+      "perfil_icc_original": null,
+      "sha256_origem": "207a16a02b7e293d9e33fba77d73b0b8791881970d8eee4eea053bfb36e19fdb"
+    },
+    "g-palco-inteiro": {
+      "arquivos": [
+        {
+          "altura": 1137,
+          "arquivo": "g-palco-inteiro-640.webp",
+          "bytes": 64112,
+          "largura": 640,
+          "sha256": "907dbbb5f684c19794fdc691e38215f9c73df0fd4dc6dc3095e13823106f3d30"
+        },
+        {
+          "altura": 2133,
+          "arquivo": "g-palco-inteiro-1200.webp",
+          "bytes": 153760,
+          "largura": 1200,
+          "sha256": "313c29f8603221571b735f0d66436ea54a753545b07231a3161f95ebe6272be9"
+        }
+      ],
+      "cor": "#2D96B9",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f07",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "f51c6ec72a898321c9533e5a7996d785fface8d29fec1f7b6d2f97e8e0d0b395"
+    },
+    "g-percussao-baixo": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-percussao-baixo-640.webp",
+          "bytes": 32138,
+          "largura": 640,
+          "sha256": "10d7ca2ef205dacba1a9c218414665e6027f8b049330bac50e3ccc2135123be0"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-percussao-baixo-1280.webp",
+          "bytes": 75688,
+          "largura": 1280,
+          "sha256": "9fdb197ade31643ae5a8d6ccaf2c4cfeadfe1434c921d742945a47176fcb817b"
+        }
+      ],
+      "cor": "#A17D5B",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f34",
+      "perfil_icc_original": null,
+      "sha256_origem": "9a4c902bb2e5e9e95bf50b66fda77cba4debf2c769db731ca978fe96e3956c02"
+    },
+    "g-percussao-casamento": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-percussao-casamento-640.webp",
+          "bytes": 43756,
+          "largura": 640,
+          "sha256": "b5d326cd192896ade4fe867d67dd17db12a868496a22a29cb3227c59a6c1ce73"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-percussao-casamento-1280.webp",
+          "bytes": 97320,
+          "largura": 1280,
+          "sha256": "ab4470b82fb33ce683eb27e4223ada47b420fc17201b0568e0eba973c0a80287"
+        }
+      ],
+      "cor": "#A47659",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f25",
+      "perfil_icc_original": null,
+      "sha256_origem": "82c54a44be854f8207022012b2c7972c84d3b57f38d70a00a07457acd4a706d0"
+    },
+    "g-percussao-palco": {
+      "arquivos": [
+        {
+          "altura": 960,
+          "arquivo": "g-percussao-palco-640.webp",
+          "bytes": 52256,
+          "largura": 640,
+          "sha256": "264e32b579327fa917afdfd8ee1be058bb8f392cc3d27b13281cec965cf059dd"
+        },
+        {
+          "altura": 2400,
+          "arquivo": "g-percussao-palco-1600.webp",
+          "bytes": 197654,
+          "largura": 1600,
+          "sha256": "2cb666f39c948635849c0a34dbf8dd59a39567763ab5d0a32a33bce84acba7fd"
+        }
+      ],
+      "cor": "#4D8BB4",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f01",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "634d61d4ea4f5f2b376c25fee62586b8f1fff49358f8e21694d6b82f050359c5"
+    },
+    "g-violao-azul-palco": {
+      "arquivos": [
+        {
+          "altura": 1137,
+          "arquivo": "g-violao-azul-palco-640.webp",
+          "bytes": 43496,
+          "largura": 640,
+          "sha256": "0e8c4102b9782eb3aa75d3d488ef33500614b6a2f1fafd512c29fcb7db1b50ee"
+        },
+        {
+          "altura": 2133,
+          "arquivo": "g-violao-azul-palco-1200.webp",
+          "bytes": 114342,
+          "largura": 1200,
+          "sha256": "7cfe4f4fbdf51a88b9ac203923ebcb6c99ab6711fe62e06b2a3febe995611e24"
+        }
+      ],
+      "cor": "#A7645E",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f09",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "01bc25c2d73f906555ba5ce522dfbf3ce46b1c5f2081b67b2f58f7be530eb3a6"
+    },
+    "g-violao-palco": {
+      "arquivos": [
+        {
+          "altura": 960,
+          "arquivo": "g-violao-palco-640.webp",
+          "bytes": 41518,
+          "largura": 640,
+          "sha256": "4b983acfb8175fe8d022f4e76765ba19080a09963934e77c411233d9db2504d3"
+        },
+        {
+          "altura": 2400,
+          "arquivo": "g-violao-palco-1600.webp",
+          "bytes": 139328,
+          "largura": 1600,
+          "sha256": "ba4ec43408b4acd2a4a8b1651915744b22b0ea3a07d3002b2dee381ffa793f13"
+        }
+      ],
+      "cor": "#7395BD",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f03",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "75e798a44f2ef0154562c6dbce81ce5d47df23ddc6d706464dc76681eaf9224c"
+    },
+    "g-violao-pandeirola": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-violao-pandeirola-640.webp",
+          "bytes": 35382,
+          "largura": 640,
+          "sha256": "c88f2d6a6b51e2673c5036a0bd22f2e90783a21d356a1e955d5a05f81302e8e6"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-violao-pandeirola-1280.webp",
+          "bytes": 81630,
+          "largura": 1280,
+          "sha256": "fca457d732acc4eb2989b965f58eaa3ca4b1b6ce6df44ddc3ee8188a2efaa3d0"
+        }
+      ],
+      "cor": "#A57E5B",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f26",
+      "perfil_icc_original": null,
+      "sha256_origem": "426f82ed4dc8b9110b7eee711c4bd67a66de6e645cb03973b9d5a23bacb0e4c9"
+    },
+    "g-violao-sorriso": {
+      "arquivos": [
+        {
+          "altura": 426,
+          "arquivo": "g-violao-sorriso-640.webp",
+          "bytes": 28676,
+          "largura": 640,
+          "sha256": "7a6db4fca143034b354378b9ebf08f21eab9daa47dbfca317caccd3bce9e8856"
+        },
+        {
+          "altura": 852,
+          "arquivo": "g-violao-sorriso-1280.webp",
+          "bytes": 65666,
+          "largura": 1280,
+          "sha256": "3b1b24a7eee5ffd4a9826828a8ee73153b11735e0efde968eebc30e79c60f433"
+        }
+      ],
+      "cor": "#A1784B",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f28",
+      "perfil_icc_original": null,
+      "sha256_origem": "6a0f336a552a4cc284540fb4daaf9228513c25e613d0370cf575106825c311e5"
+    },
+    "g-violao-vermelho-palco": {
+      "arquivos": [
+        {
+          "altura": 1137,
+          "arquivo": "g-violao-vermelho-palco-640.webp",
+          "bytes": 35428,
+          "largura": 640,
+          "sha256": "43bb3db3213abbabcabb0cd529d01b757f54c448ec2651e7fccef30a07f05ab0"
+        },
+        {
+          "altura": 2133,
+          "arquivo": "g-violao-vermelho-palco-1200.webp",
+          "bytes": 180970,
+          "largura": 1200,
+          "sha256": "283e57c989bd0d717f9fe72647b91233693988024ba0f80e6ede13a2a30a33eb"
+        }
+      ],
+      "cor": "#A3221E",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f08",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "2ebe1574bdb55e18cdcd50d0ecbbcdb5e2b490ca08688cffe32f57b7e03d3134"
+    },
+    "g-voz-pb": {
+      "arquivos": [
+        {
+          "altura": 962,
+          "arquivo": "g-voz-pb-640.webp",
+          "bytes": 23128,
+          "largura": 640,
+          "sha256": "f2e9070876de97e8bb7f96759095a8e37743ef4c412543e363a4bb9a47dcb168"
+        },
+        {
+          "altura": 1280,
+          "arquivo": "g-voz-pb-852.webp",
+          "bytes": 34558,
+          "largura": 852,
+          "sha256": "f62a6e2de3c5977eacaea4e54cae867a7512eeb6fe29741342c6e56dc046341a"
+        }
+      ],
+      "cor": "#999999",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f38",
+      "perfil_icc_original": null,
+      "sha256_origem": "be2de3f84c6fd0e55ca3231540e0b442638c28a34021dd534e361d811db58a84"
+    },
+    "g-voz-violao": {
+      "arquivos": [
+        {
+          "altura": 1137,
+          "arquivo": "g-voz-violao-640.webp",
+          "bytes": 46138,
+          "largura": 640,
+          "sha256": "b1795cac4155d72206a3c9ad932c01c5bec836376661caf9fc8fc329964f4ec2"
+        },
+        {
+          "altura": 2133,
+          "arquivo": "g-voz-violao-1200.webp",
+          "bytes": 242400,
+          "largura": 1200,
+          "sha256": "6ad51087b7a5167808568e20614c89a0b5e3d1e4e03cac5ecc83c9d6b8cbf847"
+        }
+      ],
+      "cor": "#B27875",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f05",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "bbce2b7eb875e79b3351b427da2740b386eb738cfd329a02312c3e303b0b403b"
+    },
+    "g-voz-violao-casamento": {
+      "arquivos": [
+        {
+          "altura": 962,
+          "arquivo": "g-voz-violao-casamento-640.webp",
+          "bytes": 32064,
+          "largura": 640,
+          "sha256": "a609a4736eaf33965da9062982d318071e5ae0d5322b91216d71b41cd7df3546"
+        },
+        {
+          "altura": 1280,
+          "arquivo": "g-voz-violao-casamento-852.webp",
+          "bytes": 46904,
+          "largura": 852,
+          "sha256": "47fcf0c109c2fe339d217ef99fa8b029fbe724e53b49a59ccdde4227c56bdc6b"
+        }
+      ],
+      "cor": "#A17351",
+      "extensao_original": ".jpeg",
+      "formato_original": "JPEG",
+      "origem": "f37",
+      "perfil_icc_original": null,
+      "sha256_origem": "93f66ff9bbf1018e171b238c79ac08edb1a117088943c89870e958d5d886493a"
+    },
+    "g-voz-violao-vermelho": {
+      "arquivos": [
+        {
+          "altura": 1137,
+          "arquivo": "g-voz-violao-vermelho-640.webp",
+          "bytes": 44324,
+          "largura": 640,
+          "sha256": "2d9ad72d550ec41fddfcc1cfdfaa3bc16271a42a62788ccb6709f8ae4d7f93b2"
+        },
+        {
+          "altura": 2133,
+          "arquivo": "g-voz-violao-vermelho-1200.webp",
+          "bytes": 182108,
+          "largura": 1200,
+          "sha256": "874945ff1efb2d1206882a95c180e137c3f08f9eb0b664ee6c5e609ba154ba27"
+        }
+      ],
+      "cor": "#AE636C",
+      "extensao_original": ".jpg",
+      "formato_original": "JPEG",
+      "origem": "f06",
+      "perfil_icc_original": "sRGB IEC61966-2.1",
+      "sha256_origem": "50b7162739abea25cf78043941176c4005c460d778edcf66089518b408375589"
+    }
+  },
+  "gerador": {
+    "libwebp": "1.6.0",
+    "pillow": "13.0.0"
+  }
+}

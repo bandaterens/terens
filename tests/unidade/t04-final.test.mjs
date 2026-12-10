@@ -30,9 +30,11 @@ for (const modo of ['previa', 'rascunho']) {
     assert.ok(!/Praças, festivais, casamentos/.test(t), 'sem a frase de atuação');
     assert.ok(!/só depois que você escolhe tocar|modo de privacidade aprimorada/.test(t), 'sem explicação técnica do player');
     assert.ok(!/autoplay/.test(h), 'sem reprodução automática');
-    const lugares = [...h.matchAll(/<li class="palcos__lugar">([^<]+)/g)].map((m) => m[1]);
+    const lugares = [...h.matchAll(/<span class="parada__nome">([^<]+)/g)].map((m) => m[1]);
     assert.equal(lugares[0], 'Sideral Café', 'Sideral Café em primeiro lugar');
-    if (modo === 'previa') assert.ok(!/Espaço Goma|Jybaa|Picoos|class="pendente"|faixa-rascunho/.test(h), 'prévia sem lugares não confirmados nem marcas de pendência');
+    if (modo === 'previa') assert.ok(!/class="pendente"|faixa-rascunho|facebook\.com/.test(h), 'prévia sem marcas de pendência nem itens "fora"');
+    // As 5 casas revisadas e aprovadas por Wallancy Raniery em 10/12/2026 aparecem, depois do Sideral Café.
+    for (const n of ['Espaço Goma', 'Jybaa', 'Bar do Tião', 'Bloco da Barra', 'Picoos Bar']) assert.ok(lugares.includes(n), n);
   });
 }
 
@@ -42,13 +44,30 @@ test('mensagem do WhatsApp: natural, com os dados preenchidos, sem tipo de event
   assert.equal(montarMensagem({ nome: 'Ana' }), 'Olá! Meu nome é Ana. Vi o site da Teréns e queria conversar sobre um show.');
 });
 
-test('versionamento: acervo, créditos, histórico e dados comerciais ficam fora do Git; manifesto entra', () => {
-  for (const f of ['midia/acervo.local.csv', 'midia/CREDITOS.local.md', 'conteudo/interno/historico.json', 'conteudo/comercial.local.json', 'midia/gerado/gerado.json', 'saida/x']) {
+test('versionamento: acervo, créditos, histórico, originais e dados comerciais ficam fora do Git; manifesto, liberações e derivados liberados entram', () => {
+  for (const f of ['midia/acervo.local.csv', 'midia/CREDITOS.local.md', 'conteudo/interno/historico.json', 'conteudo/comercial.local.json', 'midia/capa-aqui.jpg', 'saida/x']) {
     assert.match(git('check-ignore', '--no-index', f), new RegExp(f.split('/').pop().replace('.', '\\.')), `${f} ignorado`);
   }
   const candidatos = git('ls-files', '--others', '--cached', '--exclude-standard').split('\n');
-  assert.ok(candidatos.includes('midia/manifesto.csv'));
-  assert.ok(!candidatos.some((c) => /\.local\.|interno\/|\.(jpe?g|webp|png|zip)$|INVENTARIO/i.test(c)), 'nenhum arquivo interno ou foto entre os candidatos');
+  for (const f of ['midia/manifesto.csv', 'midia/liberacoes.csv', 'midia/gerado/gerado.json', '.github/workflows/pages.yml']) assert.ok(candidatos.includes(f), f);
+  // Imagens versionadas: só derivados WebP em midia/gerado/ e a prévia/ícones de src/estaticos/.
+  const imagens = candidatos.filter((c) => /\.(jpe?g|webp|png|gif|heic|zip)$/i.test(c));
+  assert.deepEqual(imagens.filter((c) => !/^midia\/gerado\/[a-z0-9-]+\.webp$/.test(c) && !/^src\/estaticos\/(compartilhar\.jpg|icone-(32|180)\.png)$/.test(c)), [], 'nenhum original ou foto solta');
+  assert.ok(!candidatos.some((c) => /\.local\.|interno\/|INVENTARIO/i.test(c)), 'nenhum arquivo interno entre os candidatos');
+  assert.ok(!candidatos.some((c) => c.startsWith('src/marca/')), 'logotipos sem aprovação visual fora do repositório');
+  // Cada derivado versionado vem de uma mídia aprovada e com autorização concedida (liberacoes.csv).
+  const lib = new Map(fs.readFileSync(path.join(RAIZ, 'midia', 'liberacoes.csv'), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1).map((l) => { const [id, status, autorizacao] = l.split(';'); return [id, { status, autorizacao }]; }));
+  const derivados = JSON.parse(fs.readFileSync(path.join(RAIZ, 'midia', 'derivados.json'), 'utf8')).derivados;
+  const gerado = JSON.parse(fs.readFileSync(path.join(RAIZ, 'midia', 'gerado', 'gerado.json'), 'utf8')).derivados;
+  for (const c of imagens.filter((x) => x.startsWith('midia/gerado/'))) {
+    const nome = c.split('/').pop();
+    const id = Object.keys(gerado).find((k) => gerado[k].arquivos.some((a) => a.arquivo === nome));
+    const origem = derivados.find((d) => d.id === id)?.origem;
+    assert.deepEqual(lib.get(origem), { status: 'aprovado', autorizacao: 'concedida' }, `${c}: origem ${origem} liberada`);
+  }
+  const liberacoes = fs.readFileSync(path.join(RAIZ, 'midia', 'liberacoes.csv'), 'utf8');
+  assert.match(liberacoes.split(/\r?\n/)[0], /^\uFEFF?id;status;autorizacao;credito_publico$/);
+  assert.ok(!/observa|Liberada para|ChatGPT|fot[oó]grafo/i.test(liberacoes), 'liberações sem observações nem fotógrafo');
   const manifesto = fs.readFileSync(path.join(RAIZ, 'midia', 'manifesto.csv'), 'utf8');
   assert.match(manifesto.split(/\r?\n/)[0], /^﻿?id;tipo;arquivo_original;pasta_origem;sha256$/);
   assert.ok(!/ChatGPT|pendente|concedida|observa/i.test(manifesto), 'manifesto sem direitos nem observações');

@@ -1,8 +1,77 @@
 @layer componentes {
-  /* Lugares onde a Teréns já tocou: composição tipográfica, sem cartões nem tabela. */
-  .shows h2 { margin-block-end: var(--espaco-3); max-width: 16ch; }
-  .palcos { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 0; font-size: clamp(1.25rem, .95rem + 1.4vw, 2.25rem); font-weight: 500; line-height: 1.45; letter-spacing: -.012em; }
-  .palcos__lugar { display: inline-flex; align-items: baseline; }
-  .palcos__lugar:not(:last-child)::after { content: ""; display: inline-block; width: .28em; height: .28em; margin-inline: .65em; border-radius: 50%; background: var(--amarelo); transform: translateY(-.2em); }
-  .palcos__lugar:first-child { color: var(--amarelo); }
+  /* Shows: as casas em composição tipográfica (Sideral Café em primeiro, aceso) e o pedido num painel de vidro. */
+  .shows { display: grid; }
+  /* Por onde já passamos: uma estrada que se desenha conforme a página desce (jornada.mjs).
+     Cada lugar é uma parada que acende em amarelo quando a linha chega; o pedido é a próxima parada.
+     Vertical no celular; em zigue-zague (vai e volta, quatro por trecho) no computador.
+     Sem JS ou com movimento reduzido: tudo aceso e parado. */
+  .jornada { position: relative; --ponto: 1rem; }
+  .jornada__estrada { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .estrada__trilho { fill: none; stroke: color-mix(in srgb, var(--papel) 18%, transparent); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; stroke-linejoin: round; }
+  .estrada__luz {
+    fill: none; stroke: var(--amarelo); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--amarelo) 55%, transparent));
+  }
+  .estrada { position: relative; display: grid; margin: 0; padding: 0; list-style: none; }
+  .parada { position: relative; display: flex; align-items: center; gap: 1.1rem; min-height: 3.5rem; }
+  .parada__ponto {
+    flex: none; width: var(--ponto); height: var(--ponto); border-radius: 50%;
+    border: 2px solid var(--amarelo); background: var(--amarelo);
+    box-shadow: 0 0 0 .35rem var(--grafite-fundo), 0 0 1.25rem color-mix(in srgb, var(--amarelo) 60%, transparent);
+    transition: background-color .5s, border-color .5s, box-shadow .5s;
+  }
+  .parada__nome { font-size: var(--t3); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; transition: opacity .6s, color .6s; }
+  .parada:first-child .parada__nome { color: var(--amarelo); }
+  .jornada--viva .parada:not(.parada--acesa) .parada__ponto {
+    background: var(--grafite-fundo); border-color: color-mix(in srgb, var(--papel) 35%, transparent);
+    box-shadow: 0 0 0 .35rem var(--grafite-fundo);
+  }
+  .jornada--viva .parada:not(.parada--acesa) .parada__nome { opacity: .32; }
+
+  .parada--pedido { display: grid; gap: 1.25rem; margin-block-start: 2.5rem; min-height: 0; }
+  .parada--pedido .parada__ponto { position: relative; left: 0; }
+  .parada--pedido .painel { margin-block-start: 0; }
+
+  @media (min-width: 60rem) {
+    .estrada { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; row-gap: 3.25rem; }
+    .parada { flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding-inline: .5rem; }
+    .parada__nome { font-size: var(--t2); }
+    .parada:first-child .parada__nome { font-size: var(--t3); }
+    /* Vai e volta: os trechos pares correm da direita para a esquerda. */
+    .parada:nth-child(8n+1) { grid-column: 1; } .parada:nth-child(8n+2) { grid-column: 2; }
+    .parada:nth-child(8n+3) { grid-column: 3; } .parada:nth-child(8n+4) { grid-column: 4; }
+    .parada:nth-child(8n+5) { grid-column: 4; } .parada:nth-child(8n+6) { grid-column: 3; }
+    .parada:nth-child(8n+7) { grid-column: 2; } .parada:nth-child(8n+8) { grid-column: 1; }
+    .parada--pedido { margin-block-start: 4rem; justify-items: start; text-align: start; }
+    .parada--pedido .parada__ponto { left: var(--x, 50%); translate: -50% 0; }
+    .parada--pedido .painel { justify-self: stretch; }
+  }
+
+  .painel {
+    padding: 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--papel) 22%, transparent); border-radius: calc(var(--raio) + .25rem);
+    background: color-mix(in srgb, var(--grafite-fundo) 40%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow: 0 2rem 5rem -2rem color-mix(in srgb, var(--luz) 38%, transparent), var(--realce);
+  }
+  .pedido { display: grid; gap: 1rem; max-width: 46rem; }
+  .campo { display: grid; gap: .4rem; min-width: 0; font-size: var(--t1); letter-spacing: .06em; color: var(--texto-suave); }
+  .campo input, .campo textarea {
+    display: block; width: 100%; min-width: 0; max-width: 100%; height: 3rem; margin: 0; padding: 0 .85rem;
+    border: 1px solid color-mix(in srgb, var(--papel) 30%, transparent); border-radius: .75rem;
+    background: color-mix(in srgb, var(--grafite-noite) 55%, transparent); color: var(--papel);
+    font: 400 var(--t2)/1.3 var(--fonte-texto); letter-spacing: normal; color-scheme: dark;
+    transition: border-color var(--duracao), background-color var(--duracao);
+  }
+  .campo textarea { height: auto; min-height: 6rem; padding-block: .75rem; resize: vertical; }
+  .campo input[type="date"] { -webkit-appearance: none; appearance: none; line-height: 3rem; }
+  .campo:focus-within input, .campo:focus-within textarea { border-color: var(--papel); background: color-mix(in srgb, var(--grafite-noite) 75%, transparent); outline: 2px solid var(--foco); outline-offset: 2px; }
+  .pedido__erro { margin: 0; font-weight: 700; color: var(--amarelo); }
+  .pedido__erro:empty { display: none; }
+  .pedido__enviar { width: 100%; }
+  @media (min-width: 40rem) {
+    .pedido { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 1.75rem; }
+    .campo--largo, .pedido__erro, .pedido__enviar { grid-column: 1 / -1; }
+    .pedido__enviar { width: auto; justify-self: start; }
+  }
 }

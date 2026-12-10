@@ -1,40 +1,33 @@
 @layer componentes {
+  /* Menu fixo, fino e translúcido (vidro), como na página solo. */
   .cabecalho {
-    position: sticky; top: 0; z-index: 50;
-    display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-1) var(--espaco-2);
-    padding: .5rem var(--espaco-2);
-    background: color-mix(in srgb, var(--grafite-noite) 92%, transparent);
-    border-block-end: 1px solid var(--linha);
+    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--menu);
+    display: flex; align-items: center; gap: 1rem; padding-inline: max(var(--margem), env(safe-area-inset-left));
+    background: var(--vidro); border-block-end: 1px solid var(--linha);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
   }
-  .cabecalho__marca { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-weight: 700; margin-inline-end: auto; }
-  .cabecalho__logo { width: 2.75rem; height: 2.75rem; }
-  /* Chamada para contratar sempre visível, também no celular. */
-  .cabecalho__cta {
-    display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .9rem;
-    background: var(--amarelo); color: var(--grafite); font-weight: 700; text-decoration: none;
-    border-radius: var(--raio); font-size: .9375rem;
-  }
-  .cabecalho__menu {
-    min-height: 2.75rem; padding-inline: .9rem; border: 1px solid var(--linha); border-radius: var(--raio);
-    background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
-  }
-  /* Sem JS, os links quebram linha (corrige o corte do v1). Com JS, em telas estreitas, viram painel. */
-  .navegacao { flex-basis: 100%; }
-  .navegacao__lista { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .cabecalho__marca { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; margin-inline-end: auto; transition: opacity var(--duracao) ease, visibility var(--duracao); }
+  .cabecalho__logo { width: 2.25rem; height: 2.25rem; }
+  .cabecalho__nome { font: 400 var(--t3)/1 var(--fonte-nome); letter-spacing: .02em; text-transform: uppercase; color: var(--amarelo); }
+  /* Um nome por vez: some enquanto o da abertura está à vista (marca.mjs). */
+  .cabecalho--sem-marca .cabecalho__marca { opacity: 0; visibility: hidden; }
+  .navegacao__lista { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; }
   .navegacao__link {
-    display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .7rem;
-    font-weight: 500; text-decoration: none; border-radius: var(--raio);
+    display: inline-flex; align-items: center; min-height: 2.5rem; padding-inline: .8rem;
+    border: 1px solid transparent; border-radius: 999px; text-decoration: none; opacity: .82;
+    transition: opacity var(--duracao), border-color var(--duracao), background-color var(--duracao);
   }
-  .navegacao__link:hover { text-decoration: underline; }
-  @media (max-width: 47.99rem) {
-    .cabecalho[data-menu="fechado"] .navegacao { display: none; }
-    .cabecalho[data-menu="aberto"] .navegacao__lista { flex-direction: column; padding-block: var(--espaco-1) var(--espaco-2); }
-    .cabecalho[data-menu="aberto"] .navegacao__link { width: 100%; font-size: var(--escala-1); border-block-end: 1px solid var(--linha); border-radius: 0; }
+  .navegacao__link:hover, .navegacao__link[aria-current="true"] {
+    opacity: 1; border-color: var(--linha); background: color-mix(in srgb, var(--papel) 6%, transparent);
   }
-  @media (min-width: 48rem) {
-    .cabecalho { flex-wrap: nowrap; padding-inline: var(--espaco-4); }
-    .cabecalho__menu { display: none; }
-    .navegacao { flex-basis: auto; order: 2; }
-    .cabecalho__cta { order: 3; }
+  @media (max-width: 26.9rem) {
+    .cabecalho__marca { display: none; }
+    .navegacao { margin-inline: auto; }
+    .navegacao__link { padding-inline: .6rem; }
+  }
+  /* Telas muito estreitas (320 px): "Registros" cabe com o menu inteiro à vista. */
+  @media (max-width: 22.5rem) {
+    .navegacao__lista { gap: 0; }
+    .navegacao__link { padding-inline: .5rem; }
   }
 }

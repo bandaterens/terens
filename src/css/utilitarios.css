@@ -1,8 +1,8 @@
 @layer utilitarios {
   .pular {
-    position: absolute; inset-inline-start: var(--espaco-2); inset-block-start: -10rem; z-index: 200;
+    position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; z-index: 200;
     padding: .75rem 1.25rem; border-radius: 999px; background: var(--amarelo); color: var(--grafite); font-weight: 700;
   }
-  .pular:focus { inset-block-start: var(--espaco-1); }
+  .pular:focus { inset-block-start: .5rem; }
   .visualmente-oculto { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }

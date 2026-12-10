@@ -1,35 +1,49 @@
 @layer base {
-  html { color-scheme: dark; scroll-padding-top: 5rem; }
+  html {
+    color-scheme: dark; background: var(--grafite-fundo); scroll-padding-top: var(--menu);
+    transition: --luz 1.4s var(--suave);
+  }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
   body {
     min-height: 100vh;
-    background-color: var(--fundo);
+    background: var(--grafite-fundo);
     color: var(--texto);
-    font: 400 var(--tamanho-base)/1.6 var(--fonte-texto);
+    font: 400 var(--t2)/1.6 var(--fonte-texto);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
-  /* Granulação: camada sutil atrás do conteúdo de cada faixa, nunca sobre o logotipo (T03 §4). */
-  .abertura::before, .secao::before, .rodape::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: var(--grao) 0 0 / 220px; opacity: var(--grao-opacidade); mix-blend-mode: soft-light;
+
+  /* Luz de palco fixa, atrás de tudo: muda de cor com a seção (luz.mjs), como na página solo.
+     A granulação fina fica na mesma camada: dá matéria ao grafite e nunca passa por cima das fotos. */
+  .luz {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(120% 55% at 50% -12%, color-mix(in srgb, var(--luz) 32%, transparent), transparent 68%),
+      radial-gradient(70% 40% at 50% 112%, color-mix(in srgb, var(--luz) 14%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--grafite-fundo), var(--grafite-noite));
   }
+  .luz::after {
+    content: ""; position: absolute; inset: 0;
+    background: var(--grao) 0 0 / 200px; opacity: var(--grao-opacidade); mix-blend-mode: soft-light;
+  }
+  .cabecalho, main, .rodape { position: relative; z-index: 1; }
 
-  h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
-  h2 { font-size: var(--escala-3); margin-block-end: var(--espaco-3); }
-  h3 { font-size: var(--escala-1); margin-block: var(--espaco-4) var(--espaco-2); }
-  p + p { margin-block-start: var(--espaco-2); }
+  h1, h2, h3 { font-weight: 700; line-height: 1.1; text-wrap: balance; }
+  h2, h3, p { font-size: inherit; }
   a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08em; }
-  a:hover { text-decoration-thickness: .14em; }
 
-  :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 2px; }
+  /* Títulos de seção: pequenos e discretos, como os rótulos da página solo. */
+  .rotulo { margin: 0 0 1.5rem; font-size: var(--t1); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--texto-suave); }
+
+  :focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; border-radius: .25rem; }
   main:focus { outline: none; }
 
   @media (prefers-contrast: more) {
     :root { --grao-opacidade: 0; --texto-suave: var(--papel); }
   }
   @media (prefers-reduced-motion: reduce) {
+    html { transition: none; }
     *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
   }
 }

@@ -54,16 +54,14 @@ for (const d of DIRECOES) {
   });
 }
 
-test('menu do celular abre e fecha (botão, Esc) e a chamada para contratar está visível', async ({ page }) => {
+test('menu fixo de vidro: Música, Registros, Banda e Shows sempre à vista no celular, marcando a seção atual', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${RASCUNHO}?direcao=ac`);
-  const botao = page.locator('[data-menu-botao]');
-  await expect(page.locator('.cabecalho__cta')).toBeVisible();
-  await expect(page.locator('#menu-principal')).toBeHidden();
-  await botao.click();
-  await expect(botao).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#menu-principal')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(botao).toHaveAttribute('aria-expanded', 'false');
-  await expect(botao).toBeFocused();
+  await page.goto(RASCUNHO);
+  const menu = page.locator('.cabecalho');
+  await expect(menu).toHaveCSS('position', 'fixed');
+  await expect(page.locator('.navegacao__link')).toHaveText(['Música', 'Registros', 'Banda', 'Shows']);
+  for (const l of await page.locator('.navegacao__link').all()) await expect(l).toBeInViewport();
+  await page.locator('#banda').scrollIntoViewIfNeeded();
+  await expect(page.locator('.navegacao__link[href="#banda"]')).toHaveAttribute('aria-current', 'true');
+  await expect(menu).toBeInViewport();
 });

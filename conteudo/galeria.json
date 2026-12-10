@@ -1,166 +1,215 @@
 {
  "revisao": {
-  "aprovado_por": null,
-  "em": null,
-  "nota": "Classificação inicial do Claude Code (T02). Legendas e textos alternativos vêm do protótipo v1. Cada foto só aparece quando a mídia tiver crédito e autorização no acervo."
+  "aprovado_por": "Wallancy Raniery",
+  "em": "2026-12-10",
+  "nota": "Publicação no GitHub Pages pedida por Wallancy Raniery em 10/12/2026, com o conteúdo da prévia revisada."
  },
  "titulo": {
   "status": "aprovado",
-  "fonte": "conceito do clipe autoral [YT]; hipótese criativa preservada (T01)",
-  "texto": "Um milhão de janelas"
+  "fonte": "pedido de Wallancy Raniery (10/12/2026): título da seção de fotos",
+  "texto": "Registros"
  },
  "fotos": [
   {
+   "id": "palco-inteiro",
+   "status": "aprovado",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
+   "midia": "g-palco-inteiro",
+   "alt": "A Teréns tocando num palco de praça, sob feixes de luz amarela e azul, com o público à frente"
+  },
+  {
    "id": "voz-violao",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-voz-violao",
    "alt": "Vocalista com violão, sorrindo sob luz vermelha"
   },
   {
    "id": "casamento-pb",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-casamento-pb",
    "alt": "Foto em preto e branco da banda tocando em um casamento"
   },
   {
    "id": "festa-bandeirinhas",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-festa-bandeirinhas",
    "alt": "Público reunido sob bandeirinhas e luzes enquanto a banda toca"
   },
   {
+   "id": "violao-vermelho-palco",
+   "status": "aprovado",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
+   "midia": "g-violao-vermelho-palco",
+   "alt": "Cantor tocando violão ao microfone sob luz vermelha"
+  },
+  {
    "id": "voz-pb",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-voz-pb",
    "alt": "Retrato em preto e branco do vocalista cantando com violão"
   },
   {
+   "id": "duo-cobogo",
+   "status": "aprovado",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
+   "midia": "g-duo-cobogo",
+   "alt": "Guitarrista e cantor com violão tocando diante de uma parede vazada"
+  },
+  {
    "id": "percussao-palco",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-percussao-palco",
    "alt": "Percussionista cantando no palco sob luz azul"
   },
   {
-   "id": "percussao-casamento",
+   "id": "grupo-sorrindo",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
-   "midia": "g-percussao-casamento",
-   "alt": "Percussionista de óculos escuros tocando timbales"
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
+   "midia": "g-grupo-sorrindo",
+   "alt": "Cinco rapazes abraçados e sorrindo diante de uma parede estampada"
   },
   {
    "id": "baixo-palco",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-baixo-palco",
    "alt": "Baixista tocando no palco iluminado"
   },
   {
    "id": "voz-violao-casamento",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-voz-violao-casamento",
    "alt": "Vocalista cantando de olhos fechados, com violão, entre o guitarrista e a parede vazada"
   },
   {
    "id": "festa-pb",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-festa-pb",
    "alt": "Foto em preto e branco da banda tocando para o público sob bandeirinhas"
   },
   {
-   "id": "bateria",
+   "id": "bateria-pratos",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
-   "midia": "g-bateria",
-   "alt": "Baterista de boné e óculos escuros tocando"
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
+   "midia": "g-bateria-pratos",
+   "alt": "Baterista de boné e óculos escuros sorrindo atrás dos pratos"
   },
   {
    "id": "violao-palco",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-violao-palco",
    "alt": "Vocalista com violão no palco cheio de fumaça e luz"
   },
   {
    "id": "guitarra-voz",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-guitarra-voz",
    "alt": "Guitarrista cantando ao microfone"
   },
   {
    "id": "percussao-baixo",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-percussao-baixo",
    "alt": "Percussionista com pandeirola e baixista lado a lado"
   },
   {
+   "id": "violao-azul-palco",
+   "status": "aprovado",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
+   "midia": "g-violao-azul-palco",
+   "alt": "Cantor tocando violão ao microfone sob luzes azuis e vermelhas"
+  },
+  {
    "id": "guitarra-palco",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-guitarra-palco",
    "alt": "Guitarrista de camiseta vermelha no palco"
   },
   {
    "id": "violao-sorriso",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-violao-sorriso",
    "alt": "Vocalista rindo enquanto toca violão"
   },
   {
    "id": "festa-noite",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-festa-noite",
    "alt": "A banda tocando à noite para o público de perto"
   },
   {
    "id": "baixo-casamento",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-baixo-casamento",
    "alt": "Baixista sorrindo com o baixo branco"
   },
   {
+   "id": "bateria-frente",
+   "status": "aprovado",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
+   "midia": "g-bateria-frente",
+   "alt": "Baterista de boné e óculos escuros tocando, visto de frente"
+  },
+  {
    "id": "voz-violao-vermelho",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-voz-violao-vermelho",
    "alt": "Vocalista com violão, de olhos fechados, sob luz vermelha"
   },
   {
    "id": "duo-casamento",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-duo-casamento",
    "alt": "Guitarrista e vocalista com violão tocando juntos"
   },
   {
    "id": "guitarra-casamento",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-guitarra-casamento",
    "alt": "Guitarrista tocando ao lado da mesa de doces"
   },
   {
+   "id": "festa-escura",
+   "status": "aprovado",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
+   "midia": "g-festa-escura",
+   "alt": "Foto em preto e branco do público reunido à noite sob bandeirinhas"
+  },
+  {
    "id": "violao-pandeirola",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-violao-pandeirola",
    "alt": "Violão e pandeirola na frente da bateria"
   },
   {
+   "id": "bateria",
+   "status": "aprovado",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
+   "midia": "g-bateria",
+   "alt": "Baterista de boné e óculos escuros tocando"
+  },
+  {
    "id": "baixo-angulo",
    "status": "aprovado",
-   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "fonte": "pasta \"Para Site Terens\", liberada por Wallancy em 10/12/2026",
    "midia": "g-baixo-angulo",
    "alt": "Baixista visto de cima, em ângulo inclinado"
   }

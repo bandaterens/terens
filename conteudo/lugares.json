@@ -1,13 +1,13 @@
 {
   "revisao": {
-    "aprovado_por": null,
-    "em": null,
-    "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui."
+    "aprovado_por": "Wallancy Raniery",
+    "em": "2026-12-10",
+    "nota": "Publicação no GitHub Pages pedida por Wallancy Raniery em 10/12/2026, com o conteúdo da prévia revisada."
   },
   "titulo": {
     "status": "aprovado",
-    "fonte": "estrutura do site",
-    "texto": "Por onde a Teréns já passou"
+    "fonte": "pedido de Wallancy Raniery (10/12/2026)",
+    "texto": "Por onde já passamos"
   },
   "lista": [
     {
@@ -96,33 +96,38 @@
     },
     {
       "id": "espaco-goma",
-      "status": "pendente",
-      "fonte": "pendência 11 (banda ou dupla?)",
-      "nome": "Espaço Goma"
+      "status": "aprovado",
+      "fonte": "[Wallancy]",
+      "nome": "Espaço Goma",
+      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
     },
     {
       "id": "jybaa",
-      "status": "pendente",
-      "fonte": "pendência 11 (banda ou dupla?)",
-      "nome": "Jybaa"
+      "status": "aprovado",
+      "fonte": "[Wallancy]",
+      "nome": "Jybaa",
+      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
     },
     {
       "id": "bar-do-tiao",
-      "status": "pendente",
-      "fonte": "pendência 11 (banda ou dupla?)",
-      "nome": "Bar do Tião"
+      "status": "aprovado",
+      "fonte": "[Wallancy]",
+      "nome": "Bar do Tião",
+      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
     },
     {
       "id": "bloco-da-barra",
-      "status": "pendente",
-      "fonte": "pendência 11 (banda ou dupla?)",
-      "nome": "Bloco da Barra"
+      "status": "aprovado",
+      "fonte": "[Wallancy]",
+      "nome": "Bloco da Barra",
+      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
     },
     {
       "id": "picoos",
-      "status": "pendente",
-      "fonte": "pendência 11 (banda ou dupla?)",
-      "nome": "Picoos Bar"
+      "status": "aprovado",
+      "fonte": "[Wallancy]",
+      "nome": "Picoos Bar",
+      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
     }
   ],
   "nav": {

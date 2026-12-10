@@ -25,7 +25,7 @@ export function iniciarPedido(form) {
   enviar.addEventListener('click', (e) => {
     if (!valores().nome) {
       e.preventDefault();
-      erro.textContent = 'Escreva seu nome para a banda saber com quem está falando.';
+      erro.textContent = 'Escreva seu nome.';
       form.elements.nome.focus();
     } else erro.textContent = '';
   });

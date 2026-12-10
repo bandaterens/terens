@@ -25,13 +25,13 @@ test('dados comerciais internos ficam fora do Git (*.local.json)', () => {
 });
 
 for (const modo of ['previa', 'rascunho']) {
-  test(`${modo}: sem tempos, horas, valores ou pacotes; Kikuchi só como baixista`, { skip: SEM_MIDIA }, () => {
+  test(`${modo}: sem tempos, horas, valores ou pacotes; Kikuchi só como baixo`, { skip: SEM_MIDIA }, () => {
     const dir = pastaTemporaria(`t04-${modo}`);
     construir({ modo, saida: dir, silencioso: true });
     const t = texto(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'));
     assert.ok(!/cerca de \d|\b\d+\s*h\s*\d{0,2}\b|\b\d+\s*horas?\b|pacote|R\$/i.test(t), 'sem duração ou valor');
     assert.ok(!/agenda de shows|cuida da agenda/i.test(t), 'sem outras variações para o Kikuchi');
-    assert.match(t, /Bruno Kikuchi baixista/);
+    assert.match(t, /Bruno Kikuchi baixo /); // missão artística: nomes e instrumentos
     assert.ok(!/Fale com Bruno Kikuchi/.test(t), 'sem a frase de contato com o nome');
     assert.ok(!/class="formato/.test(fs.readFileSync(path.join(dir, 'index.html'), 'utf8')), 'sem cartões de formato');
     assert.deepEqual(verificar({ modo, dir }).erros, []);

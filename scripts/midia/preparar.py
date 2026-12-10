@@ -37,6 +37,9 @@ RAIZ = Path(__file__).resolve().parents[2]
 COLUNAS = ["id", "tipo", "arquivo_original", "pasta_origem", "sha256", "grupo",
            "fotografo", "credito_publico", "autorizacao", "status", "observacao"]
 COLUNAS_MANIFESTO = ["id", "tipo", "arquivo_original", "pasta_origem", "sha256"]
+# Liberações públicas (versionadas): o mínimo para a compilação no GitHub saber o que pode publicar.
+COLUNAS_LIBERACOES = ["id", "status", "autorizacao", "credito_publico"]
+LIBERACOES = Path("midia") / "liberacoes.csv"
 # Acervo completo (observações internas, créditos, autorizações): fora do Git.
 # Manifesto mínimo (só o que o site usa: id, tipo, arquivo, pasta, SHA-256): versionado.
 ACERVO = Path("midia") / "acervo.local.csv"
@@ -92,6 +95,8 @@ def escrever_manifesto(linhas: list[dict[str, str]]) -> int:
     usados = {d["origem"] for d in json.loads(arq.read_text(encoding="utf-8"))["derivados"]} if arq.exists() else set()
     escolhidas = [l for l in linhas if l["id"] in usados or l["tipo"].startswith("marca")]
     escrever_acervo(RAIZ / MANIFESTO, escolhidas, COLUNAS_MANIFESTO)
+    # Sem observações, fotógrafo nem grupo: só status, autorização e crédito público confirmado.
+    escrever_acervo(RAIZ / LIBERACOES, escolhidas, COLUNAS_LIBERACOES)
     return len(escolhidas)
 
 
@@ -181,6 +186,18 @@ def gravar_webp(im: Image.Image, destino: Path, qualidade: int) -> None:
     destino.write_bytes(buf.getvalue())
 
 
+def cor_de_luz(im: Image.Image) -> str:
+    """Cor da luz da foto (como na página solo): média dos pixels claros e saturados de uma miniatura
+    24x24. Sem pixels assim (foto em preto e branco ou escura), a média geral, clareada."""
+    p = list(im.convert("RGB").resize((24, 24), Image.Resampling.BOX).get_flattened_data())
+    vivos = [c for c in p if max(c) > 120 and max(c) - min(c) > 50]
+    base = vivos or p
+    r, g, b = (sum(c[i] for c in base) // len(base) for i in range(3))
+    if not vivos:  # neutra: clareia para virar luz, sem inventar matiz
+        r, g, b = (min(255, int(v * 0.5 + 110)) for v in (r, g, b))
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
 def gerar(args) -> int:
     origens = carregar_origens(args.origem)
     acervo = {l["id"]: l for l in ler_acervo()}
@@ -221,7 +238,8 @@ def gerar(args) -> int:
         registro["derivados"][r["id"]] = {"origem": linha["id"], "sha256_origem": linha["sha256"],
                                           "formato_original": info["formato_real"],
                                           "extensao_original": info["extensao"],
-                                          "perfil_icc_original": info["perfil_icc"], "arquivos": arquivos}
+                                          "perfil_icc_original": info["perfil_icc"], "cor": cor_de_luz(im),
+                                          "arquivos": arquivos}
         feitos += 1
         print(f"  ✓ {r['id']}: " + ", ".join(f"{a['largura']}×{a['altura']} ({a['bytes'] // 1024} KB)" for a in arquivos))
     registro["gerador"] = {"pillow": PIL.__version__, "libwebp": features.version("webp")}

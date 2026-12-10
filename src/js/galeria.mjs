@@ -1,27 +1,27 @@
-// Foto ampliada em <dialog>: mostra a foto inteira (sem corte). Sem JS, cada janela é um link
-// para a versão grande. Sem legendas classificatórias: só a posição ("3 de 22") e o texto alternativo.
-export function iniciarGaleria(lista) {
-  if (!lista) return;
-  const itens = [...lista.querySelectorAll('.galeria__item')];
-  const dialogo = document.querySelector('[data-ampliada]');
-  const img = dialogo?.querySelector('[data-ampliada-img]');
-  const legenda = dialogo?.querySelector('[data-ampliada-legenda]');
+// Foto inteira em <dialog> (sem corte, sem texto à vista). Sem JS, cada janela é um link para a
+// versão grande. Setas e Esc no computador; arrastar para o lado no celular. A posição ("Foto 3 de 30")
+// só é anunciada a leitores de tela.
+export function iniciarGaleria(secao) {
+  const fachada = secao?.querySelector('[data-fachada]');
+  const dialogo = secao?.querySelector('[data-ampliada]');
+  if (!fachada || !dialogo?.showModal) return;
+  const links = [...fachada.querySelectorAll('[data-ampliar]')].sort((a, b) => a.dataset.n - b.dataset.n);
+  const img = dialogo.querySelector('[data-ampliada-img]');
+  const posicao = dialogo.querySelector('[data-ampliada-posicao]');
   let atual = 0;
-  if (!dialogo?.showModal) return;
 
   function mostrar(n) {
-    atual = (n + itens.length) % itens.length;
-    const item = itens[atual];
-    img.src = item.querySelector('a').getAttribute('href');
-    img.alt = item.querySelector('img').alt;
-    legenda.textContent = `${atual + 1} de ${itens.length}`;
+    atual = (n + links.length) % links.length;
+    img.src = links[atual].getAttribute('href');
+    img.alt = links[atual].querySelector('img').alt;
+    posicao.textContent = `Foto ${atual + 1} de ${links.length}`;
   }
-  lista.addEventListener('click', (e) => {
+  fachada.addEventListener('click', (e) => {
     const link = e.target.closest('[data-ampliar]');
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    if (lista.dataset.arrastou === 'sim') return; // fim de um arraste com o mouse, não um clique
-    mostrar(itens.indexOf(link.closest('.galeria__item')));
+    if (fachada.dataset.arrastou === 'sim') return; // fim de um arraste, não um clique
+    mostrar(links.indexOf(link));
     dialogo.showModal();
   });
   dialogo.querySelector('[data-fechar]').addEventListener('click', () => dialogo.close());
@@ -32,10 +32,9 @@ export function iniciarGaleria(lista) {
     if (e.key === 'ArrowLeft') mostrar(atual - 1);
     if (e.key === 'ArrowRight') mostrar(atual + 1);
   });
-  // Ao fechar, a janela da foto vista vai para o centro do book.
   dialogo.addEventListener('close', () => {
-    itens[atual]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
-    itens[atual]?.querySelector('a')?.focus({ preventScroll: true });
+    links[atual]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+    links[atual]?.focus({ preventScroll: true });
   });
   let x0 = 0;
   dialogo.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });

@@ -58,9 +58,6 @@ test.describe('prévia: estrutura e carregamento básico', () => {
     test(`sem rolagem horizontal e menu inteiro visível em ${largura}px`, async ({ page }) => {
       await page.setViewportSize({ width: largura, height: 800 });
       await page.goto(PREVIA);
-      // Em telas estreitas o menu fica atrás do botão "Menu" (T03): abre antes de medir.
-      const botao = page.locator('[data-menu-botao]');
-      if (await botao.isVisible()) await botao.click();
       const r = await page.evaluate(() => ({
         scroll: document.documentElement.scrollWidth,
         largura: innerWidth,

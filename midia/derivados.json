@@ -260,6 +260,96 @@
       ],
       "qualidade": 76,
       "uso": "galeria"
+    },
+    {
+      "id": "g-palco-inteiro",
+      "origem": "f07",
+      "larguras": [
+        640,
+        1200
+      ],
+      "qualidade": 76,
+      "uso": "book"
+    },
+    {
+      "id": "g-violao-vermelho-palco",
+      "origem": "f08",
+      "larguras": [
+        640,
+        1200
+      ],
+      "qualidade": 76,
+      "uso": "book"
+    },
+    {
+      "id": "g-violao-azul-palco",
+      "origem": "f09",
+      "larguras": [
+        640,
+        1200
+      ],
+      "qualidade": 76,
+      "uso": "book"
+    },
+    {
+      "id": "g-festa-escura",
+      "origem": "f10",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "book"
+    },
+    {
+      "id": "g-grupo-sorrindo",
+      "origem": "f20",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "book"
+    },
+    {
+      "id": "g-duo-cobogo",
+      "origem": "f29",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "book"
+    },
+    {
+      "id": "g-bateria-pratos",
+      "origem": "f31",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "book"
+    },
+    {
+      "id": "g-bateria-frente",
+      "origem": "f35",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "book"
+    },
+    {
+      "id": "c-capa-aqui",
+      "origem": "capa-aqui",
+      "larguras": [
+        640,
+        1280
+      ],
+      "qualidade": 78,
+      "uso": "capa do player de Aqui (um milhão de janelas)"
     }
   ]
 }

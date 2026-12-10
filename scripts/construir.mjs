@@ -58,7 +58,7 @@ export function construir({ modo, raiz = RAIZ, projeto, saida, silencioso = fals
 
   const registrarCredito = (idAcervo) => {
     const l = p.acervo.get(idAcervo);
-    if (l?.tipo === 'foto') creditos.add(l.credito_publico || 'crédito pendente');
+    if (l?.tipo === 'foto' && l.credito_publico) creditos.add(l.credito_publico); // só créditos confirmados
   };
 
   const entradaGerada = (idDerivado) => {
@@ -76,7 +76,9 @@ export function construir({ modo, raiz = RAIZ, projeto, saida, silencioso = fals
 
   const ctx = {
     modo, c: p.conteudo, usar, contatoLiberado,
-    marcaPendente: (item) => (portao.pendente(item) ? html` <span class="pendente">pendente</span>` : ''),
+    // Missão artística (10/12/2026): nenhuma marca de pendência na tela, em modo nenhum. O rascunho
+    // continua só local (noindex) e a publicação continua recusando o que não foi aprovado.
+    marcaPendente: () => '',
     imagem(item, { classe, sizes, prioridade = false, celular, larguraMax } = {}) {
       const { g, linha } = entradaGerada(item.midia);
       registrarCredito(linha.id);
@@ -96,8 +98,9 @@ export function construir({ modo, raiz = RAIZ, projeto, saida, silencioso = fals
     },
     // Luz ambiente: a menor versão da mesma foto, desfocada no CSS. Decorativa (alt vazio,
     // aria-hidden) e só existe quando a foto principal também foi liberada pelo portão.
-    luz(idDerivado, classe) {
-      const { g } = entradaGerada(idDerivado);
+    luz(idDerivado, classe, { credito = false } = {}) {
+      const { g, linha } = entradaGerada(idDerivado);
+      if (credito) registrarCredito(linha.id); // quando a luz é o único uso da foto na página
       const a = g.arquivos[0];
       copias.set(`img/${a.arquivo}`, path.join(p.raiz, 'midia', 'gerado', a.arquivo));
       return html`<img class="${classe}" src="img/${a.arquivo}" width="${a.largura}" height="${a.altura}" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
@@ -109,6 +112,15 @@ export function construir({ modo, raiz = RAIZ, projeto, saida, silencioso = fals
       const a = g.arquivos.find((x) => x.largura >= 1000) ?? g.arquivos[g.arquivos.length - 1];
       copias.set(`img/${a.arquivo}`, path.join(p.raiz, 'midia', 'gerado', a.arquivo));
       return html`<img class="${classe}" src="img/${a.arquivo}" width="${a.largura}" height="${a.altura}" alt="" loading="lazy" decoding="async">`;
+    },
+    corLuz(idDerivado) {
+      const { g } = entradaGerada(idDerivado);
+      return /^#[0-9A-F]{6}$/i.test(g.cor ?? '') ? g.cor : '#FDEC00';
+    },
+    dimensoes(idDerivado) {
+      const { g } = entradaGerada(idDerivado);
+      const a = g.arquivos[g.arquivos.length - 1];
+      return { largura: a.largura, altura: a.altura };
     },
     maiorArquivo(idDerivado) {
       const { g } = entradaGerada(idDerivado);

@@ -1,8 +1,8 @@
 {
   "revisao": {
-    "aprovado_por": null,
-    "em": null,
-    "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui."
+    "aprovado_por": "Wallancy Raniery",
+    "em": "2026-12-10",
+    "nota": "Publicação no GitHub Pages pedida por Wallancy Raniery em 10/12/2026, com o conteúdo da prévia revisada."
   },
   "idioma": "pt-BR",
   "nome": {
@@ -13,19 +13,18 @@
   },
   "titulo": {
     "status": "aprovado",
-    "fonte": "nome + cidade confirmados",
-    "texto": "Teréns | Banda de Brazópolis (MG)"
+    "fonte": "pedido de Wallancy Raniery (10/12/2026): prévia de compartilhamento",
+    "texto": "Banda Teréns"
   },
   "descricao": {
     "status": "aprovado",
-    "fonte": "bio do Instagram + cidade e início confirmados",
-    "texto": "Banda Teréns, de Brazópolis (MG): do maracatu ao pop nacional, do samba à nova MPB. Música ao vivo desde 2018."
+    "fonte": "pedido de Wallancy Raniery (10/12/2026): prévia de compartilhamento",
+    "texto": "Contrate nosso show."
   },
   "endereco": {
-    "status": "pendente",
-    "fonte": "inventário, decisão 18",
-    "url": "https://bandaterens.github.io/",
-    "nota": "Organização e hospedagem ainda não criadas nem validadas. Sem endereço aprovado não há canonical, og:url nem sitemap."
+    "status": "aprovado",
+    "fonte": "pedido de Wallancy Raniery (10/12/2026)",
+    "url": "https://bandaterens.github.io/terens/"
   },
   "cidade": {
     "status": "aprovado",
@@ -51,22 +50,22 @@
   "marca": {
     "principal": {
       "id": "logo-principal",
-      "status": "aprovado",
-      "fonte": "Terens_Logo_Vetorizado.zip (T02)",
+      "status": "fora",
+      "fonte": "logotipo vetorizado da banda (arquivo local, fora do repositório)",
       "midia": "logo-grafite",
-      "nota": "O item de conteúdo está decidido; a liberação depende do acervo (aprovação visual da banda)."
+      "nota": "Fora da publicação: o SVG vetorizado ainda não tem aprovação visual da banda. O site usa o nome TERÉNS composto em Bebas Neue."
     },
     "alternativa": {
       "id": "logo-alternativa",
       "status": "aprovado",
-      "fonte": "Terens_Logo_Vetorizado.zip (T02)",
+      "fonte": "logotipo vetorizado da banda (arquivo local, fora do repositório)",
       "midia": "logo-amarelo"
     }
   },
   "direcao": {
     "id": "direcao",
     "status": "aprovado",
-    "fonte": "Decisão do Wallancy (ajuste T04, 10/12/2026): A+C aprovada como base; A descartada.",
+    "fonte": "direção visual escolhida por Wallancy Raniery em 10/12/2026",
     "escolhida": "ac",
     "estudos": [
       "ac"
@@ -92,7 +91,7 @@
     },
     {
       "id": "facebook",
-      "status": "aprovado",
+      "status": "fora",
       "fonte": "[FB]",
       "rotulo": "Facebook",
       "url": "https://www.facebook.com/bandaterens"
@@ -100,9 +99,8 @@
   ],
   "contato": {
     "status": "aprovado",
-    "fonte": "[Wallancy] contato para shows; T02 §7 (contato autorizado da banda) · T04: Kikuchi identificado somente como baixista",
-    "responsavel": "Bruno Kikuchi",
+    "fonte": "[Wallancy] contato para shows autorizado pela banda",
     "whatsapp": "5535998579312",
-    "nota": "T04 final: o número não aparece na interface, no rodapé, em metadados nem em dados estruturados; só no link do WhatsApp montado pelo formulário. em_dados_estruturados continua false."
+    "nota": "O número não aparece na interface, no rodapé, em metadados nem em dados estruturados; só no link do WhatsApp montado pelo formulário."
   }
 }

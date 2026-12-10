@@ -1,6 +1,6 @@
 {
-  "revisao": { "aprovado_por": null, "em": null, "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui." },
+  "revisao": { "aprovado_por": "Wallancy Raniery", "em": "2026-12-10", "nota": "Publicação no GitHub Pages pedida por Wallancy Raniery em 10/12/2026, com o conteúdo da prévia revisada." },
   "titulo": { "status": "fora", "texto": "Recados" },
-  "nota": "T02 §7: não utilizar comentários de terceiros. Os textos e os perfis de quem comentou ficam só no inventário privado, fora do repositório. Para reativar: obter aprovação de cada autor e registrar aqui com status e fonte.",
+  "nota": "Não utilizar comentários de terceiros sem autorização de quem escreveu.",
   "lista": []
 }

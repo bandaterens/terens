@@ -1,18 +1,18 @@
 {
   "revisao": {
-    "aprovado_por": null,
-    "em": null,
-    "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui."
+    "aprovado_por": "Wallancy Raniery",
+    "em": "2026-12-10",
+    "nota": "Publicação no GitHub Pages pedida por Wallancy Raniery em 10/12/2026, com o conteúdo da prévia revisada."
   },
   "titulo": {
     "status": "aprovado",
     "fonte": "estrutura do site",
-    "texto": "A banda"
+    "texto": "Banda"
   },
   "foto": {
     "id": "foto-banda",
     "status": "aprovado",
-    "fonte": "T02 §2: substitui a foto de grupo anterior (f15)",
+    "fonte": "foto da banda no Seu Bento (2026), liberada por Wallancy em 10/12/2026",
     "midia": "banda-seu-bento-2026",
     "alt": "Os cinco integrantes da Teréns lado a lado, sorrindo, no gramado em frente à Cervejaria Seu Bento, no fim da tarde"
   },
@@ -44,9 +44,9 @@
     {
       "id": "bruno",
       "status": "aprovado",
-      "fonte": "[Wallancy] [IG] · T04: identificação somente como baixista (decisão do Wallancy)",
+      "fonte": "[Wallancy] [IG]",
       "nome": "Bruno Kikuchi",
-      "funcao": "baixista",
+      "funcao": "baixo",
       "instagram": "brunokikuchi"
     },
     {

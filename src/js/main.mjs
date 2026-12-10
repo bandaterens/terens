@@ -1,15 +1,17 @@
-// Ponto de entrada. Cada módulo só age se a sua seção existir na página
-// (seções sem conteúdo aprovado não são geradas).
-import { iniciarMenu } from './menu.mjs';
+// Ponto de entrada. Cada módulo só age se a sua parte existir na página.
+import { iniciarLuz } from './luz.mjs';
+import { iniciarMarca } from './marca.mjs';
 import { iniciarPlayer } from './player.mjs';
+import { iniciarFachada } from './fachada.mjs';
 import { iniciarGaleria } from './galeria.mjs';
-import { iniciarCarrossel } from './carrossel.mjs';
-import { iniciarRevelar } from './revelar.mjs';
 import { iniciarPedido } from './contato.mjs';
+import { iniciarJornada } from './jornada.mjs';
 
-iniciarMenu(document.querySelector('[data-cabecalho]'));
+document.documentElement.classList.add('js');
+iniciarLuz();
+iniciarMarca(document.querySelector('[data-cabecalho]'), document.querySelector('.abertura__titulo'));
 iniciarPlayer(document.querySelector('[data-player]'));
-iniciarGaleria(document.querySelector('[data-galeria]'));
-iniciarCarrossel(document.querySelector('[data-carrossel]'));
-iniciarRevelar();
+iniciarFachada(document.querySelector('#fotos'));
+iniciarGaleria(document.querySelector('#fotos'));
 iniciarPedido(document.querySelector('[data-pedido]'));
+iniciarJornada(document.querySelector('#shows'));

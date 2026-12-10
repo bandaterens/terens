@@ -1,6 +1,6 @@
 # 0008 · Revisão no celular pela rede de casa (opcional)
 
-**Situação:** disponível, desligado por padrão.
+**Situação:** substituída pela decisão 0010 (10/12/2026): um comando só, sem chave.
 
 **Contexto.** O servidor de revisão escuta só em 127.0.0.1 (T03 §8), e o celular não alcança esse endereço.
 

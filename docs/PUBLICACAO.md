@@ -1,13 +1,20 @@
-# Restrições de publicação
+# Publicação
 
-**Nada foi publicado. Não há repositório remoto, organização, domínio nem hospedagem.**
+**Endereço:** https://bandaterens.github.io/terens/ (GitHub Pages, repositório `bandaterens/terens`).
+Decisão [0011](decisoes/0011-publicacao-github-pages.md).
 
-Antes de qualquer publicação, todas estas condições precisam estar cumpridas:
-1. `npm run publicacao` conclui sem bloqueios (revisão humana registrada em todos os `conteudo/*.json`, nenhum item `pendente`, toda mídia usada com crédito e autorização).
-2. `node scripts/verificar.mjs --modo publicacao` sem erros.
-3. `npm test`, `npm run test:midia` e `npm run test:e2e` passando, mais as verificações manuais de [TESTES.md](TESTES.md).
-4. Logotipo aprovado visualmente pela banda (os SVGs atuais são uma vetorização aproximada, não o arquivo original da marca).
-5. Endereço definido (`site.endereco`): a organização `bandaterens` e o repositório ainda não existem. Os termos de uso comercial da hospedagem precisam ser validados.
-6. Autorização explícita para criar remoto, fazer commit, push e deploy.
+Cada push na `main` roda `.github/workflows/pages.yml`: compila o site final
+(`node scripts/construir.mjs --modo publicacao`), verifica (`node scripts/verificar.mjs --modo publicacao`)
+e publica `saida/publicacao/`. Se houver qualquer pendência ou falta de revisão humana, a compilação
+falha e nada é publicado.
 
-O que **nunca** entra no repositório: originais, ZIPs, inventário e relatórios internos, comentários de terceiros, valores comerciais, `.venv`, `node_modules`, `saida/` e derivados de fotos não autorizadas (ver `.gitignore`).
+Antes de cada push:
+1. `npm run midia -- manifesto` depois de qualquer mudança no acervo (atualiza `manifesto.csv` e `liberacoes.csv`).
+2. `npm run publicacao` e `node scripts/verificar.mjs --modo publicacao` sem erros.
+3. `npm test`, `npm run test:midia` e `npm run test:e2e` passando.
+
+Uma vez, no GitHub: repositório público e Settings → Pages → Source: **GitHub Actions**.
+
+O que **nunca** entra no repositório: originais (nem em `midia/`), ZIPs, `referencias/`, relatórios,
+o acervo completo (`*.local.*`), histórico interno, valores comerciais, `.venv`, `node_modules`,
+`saida/` e segredos (ver `.gitignore`). Os derivados WebP de fotos liberadas entram (`midia/gerado/`).

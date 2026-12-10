@@ -18,24 +18,34 @@ const lerJson = (arq) => {
 export function carregarProjeto(raiz) {
   const conteudo = {};
   for (const nome of ARQUIVOS_CONTEUDO) conteudo[nome] = lerJson(path.join(raiz, 'conteudo', `${nome}.json`));
-  const { linhas, manifesto, acervoLocal } = carregarAcervo(raiz);
+  const { linhas, manifesto, liberacoes, acervoLocal } = carregarAcervo(raiz);
   const acervo = new Map(linhas.map((l) => [l.id, l]));
   const derivados = new Map(lerJson(path.join(raiz, 'midia', 'derivados.json')).derivados.map((d) => [d.id, d]));
   const arqGerado = path.join(raiz, 'midia', 'gerado', 'gerado.json');
   const gerado = fs.existsSync(arqGerado) ? lerJson(arqGerado) : { derivados: {} };
-  return { raiz, conteudo, acervo, acervoLinhas: linhas, manifesto, acervoLocal, derivados, gerado };
+  return { raiz, conteudo, acervo, acervoLinhas: linhas, manifesto, liberacoes, acervoLocal, derivados, gerado };
 }
 
 // Acervo de mídia em duas partes (T04 final):
 //  - midia/manifesto.csv (versionado): id, tipo, arquivo, pasta e SHA-256 do que o site usa;
 //  - midia/acervo.local.csv (fora do Git): o registro completo, com créditos, autorizações e observações.
-// Sem o acervo local (clone novo), toda mídia conta como pendente: a prévia omite e a publicação bloqueia.
+//  - midia/liberacoes.csv (versionado, publicação no GitHub Pages): id, status, autorização e crédito
+//    público, gerado do acervo local por `npm run midia -- manifesto`. Sem observações nem fotógrafo.
+// Sem o acervo local (clone novo, compilação no GitHub), vale o que está em liberacoes.csv; mídia que não
+// estiver lá conta como pendente: a prévia omite e a publicação bloqueia.
 export function carregarAcervo(raiz) {
   const ler = (n) => { const a = path.join(raiz, 'midia', n); return fs.existsSync(a) ? analisarCsv(fs.readFileSync(a, 'utf8')) : null; };
   const manifesto = ler('manifesto.csv') ?? [];
+  const liberacoes = ler('liberacoes.csv') ?? [];
   const local = ler('acervo.local.csv');
-  const linhas = local ?? manifesto.map((l) => ({ ...l, grupo: '', fotografo: '', credito_publico: '', autorizacao: 'pendente', status: 'pendente', observacao: '' }));
-  return { linhas, manifesto, acervoLocal: Boolean(local) };
+  const lib = new Map(liberacoes.map((l) => [l.id, l]));
+  const linhas = local ?? manifesto.map((l) => ({
+    ...l, grupo: '', fotografo: '', observacao: '',
+    credito_publico: lib.get(l.id)?.credito_publico ?? '',
+    autorizacao: lib.get(l.id)?.autorizacao ?? 'pendente',
+    status: lib.get(l.id)?.status ?? 'pendente',
+  }));
+  return { linhas, manifesto, liberacoes, acervoLocal: Boolean(local) };
 }
 
 // Percorre todo objeto com "status" dentro dos arquivos de conteúdo.
@@ -69,12 +79,19 @@ export function validarProjeto(p) {
     if (!l) erros.push(`manifesto.csv ${m.id}: não existe no acervo local`);
     else if (l.sha256 !== m.sha256 || l.arquivo_original !== m.arquivo_original) erros.push(`manifesto.csv ${m.id}: difere do acervo local (rode: npm run midia -- manifesto)`);
   }
+  // Com o acervo local presente, as liberações versionadas precisam bater com ele (nada publica sem registro).
+  if (p.acervoLocal) {
+    for (const v of p.liberacoes ?? []) {
+      const l = porId.get(v.id);
+      if (!l || l.status !== v.status || l.autorizacao !== v.autorizacao || (l.credito_publico ?? '') !== (v.credito_publico ?? '')) erros.push(`liberacoes.csv ${v.id}: difere do acervo local (rode: npm run midia -- manifesto)`);
+    }
+    if ((p.liberacoes ?? []).length !== (p.manifesto ?? []).length) erros.push('liberacoes.csv: não acompanha o manifesto (rode: npm run midia -- manifesto)');
+  }
   for (const d of p.derivados.values()) if (p.manifesto?.length && !p.manifesto.some((m) => m.id === d.origem)) erros.push(`derivados.json ${d.id}: origem "${d.origem}" fora do manifesto (rode: npm run midia -- manifesto)`);
   for (const l of p.acervoLinhas) {
     for (const c of colunas) if (!(c in l)) { erros.push(`acervo: coluna "${c}" ausente`); break; }
     if (!STATUS.includes(l.status)) erros.push(`acervo ${l.id}: status "${l.status}" inválido`);
     if (!AUTORIZACAO.includes(l.autorizacao)) erros.push(`acervo ${l.id}: autorização "${l.autorizacao}" inválida`);
-    if (l.autorizacao === 'concedida' && !l.credito_publico) erros.push(`acervo ${l.id}: autorização concedida sem crédito público`);
     if (!/^[0-9a-f]{64}$/.test(l.sha256)) erros.push(`acervo ${l.id}: sha256 ausente ou inválido`);
   }
   const dir = p.conteudo.site?.direcao;
@@ -100,6 +117,6 @@ export function situacaoMidia(p, id) {
   const motivos = [];
   if (linha.status !== 'aprovado') motivos.push(`status ${linha.status}`);
   if (linha.autorizacao !== 'concedida') motivos.push(`autorização ${linha.autorizacao}`);
-  if (!linha.credito_publico) motivos.push('sem crédito');
+  // Missão artística (10/12/2026): crédito não trava a foto; o rodapé mostra só os créditos confirmados.
   return { publicavel: motivos.length === 0, existe: true, linha, derivado: deriv, fora: linha.status === 'fora', motivo: motivos.join(', ') };
 }

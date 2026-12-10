@@ -17,15 +17,15 @@ Script: `scripts/midia/preparar.py` (Python + Pillow 13.0.0 em `.venv`), chamado
 | `conferir` | confere existência e SHA-256 dos originais em uso |
 | `gerar [--ids a,b]` | gera os derivados de `derivados.json` em `midia/gerado/` (originais com status `fora` são pulados) |
 | `creditos` | regenera `midia/CREDITOS.local.md` (fora do Git) a partir do acervo local |
-| `manifesto` | regenera `midia/manifesto.csv` (versionado): só id, tipo, arquivo, pasta e SHA-256 do que o site usa |
+| `manifesto` | regenera `midia/manifesto.csv` (id, tipo, arquivo, pasta e SHA-256 do que o site usa) e `midia/liberacoes.csv` (id, status, autorização e crédito público), ambos versionados |
 | `inspecionar ARQ` | mostra formato real, EXIF, XMP e ICC de um arquivo |
 | `adicionar --id … --arquivo … --pasta-origem … --tipo … --grupo …` | registra um novo original (calcula o SHA-256) |
 | `importar-mapa --mapa CSV --pasta-origem CHAVE` | importa o mapa do protótipo |
 
 Sobrescrever uma pasta: `npm run midia -- --origem midia-original=D:/fotos gerar`, ou a variável `TERENS_ORIGEM_MIDIA_ORIGINAL`.
 
-## Por que `midia/gerado/` não vai para o Git
-Nenhuma foto tem crédito nem autorização registrados. Versionar os derivados num repositório que pode se tornar público equivaleria a publicá-los. Quando houver autorização, a decisão de versionar ou gerar na publicação deve ser registrada em `docs/decisoes/`.
+## Por que `midia/gerado/` vai para o Git
+Até 10/12/2026 os derivados ficavam fora, porque nenhuma foto tinha autorização registrada. Com a liberação das fotos (decisão 0010), eles passaram a ser versionados para o GitHub Pages compilar o site sem os originais (decisão 0011). Os originais continuam fora. Um teste confere que todo WebP versionado vem de mídia aprovada e com autorização concedida em `liberacoes.csv`.
 
 ## Fontes
-`src/fontes/archivo/` contém os WOFF2 e o `OFL.txt` oficial. A tabela `name` dos arquivos confirma Archivo 2.001 (Omnibus-Type) com licença OFL. A Bebas Neue (OFL, versão 2.000 nos arquivos do v1) **não** é distribuída: não é usada na base, e o logotipo não depende de fonte. O verificador recusa uma pasta de fonte sem arquivo de licença.
+`src/fontes/archivo/` contém os WOFF2 e o `OFL.txt` oficial. A tabela `name` dos arquivos confirma Archivo 2.001 (Omnibus-Type) com licença OFL. `src/fontes/bebas-neue/` contém a Bebas Neue (OFL) usada no nome TERÉNS e nos títulos (decisão 0010), com `OFL.txt`. O verificador recusa uma pasta de fonte sem arquivo de licença.
