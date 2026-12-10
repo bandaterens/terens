@@ -2,132 +2,217 @@
   "revisao": {
     "aprovado_por": "Wallancy Raniery",
     "em": "2026-12-10",
-    "nota": "Publicação no GitHub Pages pedida por Wallancy Raniery em 10/12/2026, com o conteúdo da prévia revisada."
+    "nota": "Percurso da Estrada de Shows aprovado por Wallancy Raniery em 10/12/2026: cinco cidades e 22 registros, do Sideral à Frobraz."
   },
   "titulo": {
     "status": "aprovado",
     "fonte": "pedido de Wallancy Raniery (10/12/2026)",
     "texto": "Por onde já passamos"
   },
+  "cidades": [
+    {
+      "id": "brazopolis",
+      "status": "aprovado",
+      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Brazópolis",
+      "uf": "MG"
+    },
+    {
+      "id": "santa-rita",
+      "status": "aprovado",
+      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Santa Rita do Sapucaí",
+      "uf": "MG"
+    },
+    {
+      "id": "itajuba",
+      "status": "aprovado",
+      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Itajubá",
+      "uf": "MG"
+    },
+    {
+      "id": "sao-bento",
+      "status": "aprovado",
+      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "São Bento do Sapucaí",
+      "uf": "SP"
+    },
+    {
+      "id": "paraisopolis",
+      "status": "aprovado",
+      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Paraisópolis",
+      "uf": "MG"
+    }
+  ],
+  "retorno": {
+    "status": "aprovado",
+    "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+    "texto": "Retorno a"
+  },
   "lista": [
     {
       "id": "sideral",
       "status": "aprovado",
-      "fonte": "[FB] · primeiro show da banda [Wallancy]",
-      "nome": "Sideral Café"
+      "fonte": "[FB] · primeiro show da banda [Wallancy] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Sideral",
+      "cidade": "brazopolis",
+      "nota": "Nome como está no percurso aprovado (antes: Sideral Café)."
     },
     {
       "id": "central-bar",
       "status": "aprovado",
-      "fonte": "[IG]",
-      "nome": "Central Bar"
+      "fonte": "[IG] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Central Bar",
+      "cidade": "brazopolis"
     },
     {
       "id": "seu-bento",
       "status": "aprovado",
-      "fonte": "[IG]",
-      "nome": "Cervejaria Seu Bento"
+      "fonte": "[IG] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Cervejaria Seu Bento",
+      "cidade": "brazopolis"
     },
     {
-      "id": "dito-cavichi",
+      "id": "dito-kavick",
       "status": "aprovado",
-      "fonte": "[FB]",
-      "nome": "Bar do Dito Cavichi"
+      "fonte": "[FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Bar do Dito Kavick",
+      "cidade": "brazopolis",
+      "nota": "Nome como está no percurso aprovado (antes: Bar do Dito Cavichi)."
     },
     {
       "id": "brothers",
       "status": "aprovado",
-      "fonte": "[FB]",
-      "nome": "Brother’s Adega"
+      "fonte": "[FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Brothers Adega",
+      "cidade": "brazopolis",
+      "nota": "Nome como está no percurso aprovado (antes: Brother’s Adega)."
     },
     {
       "id": "colibri",
       "status": "aprovado",
-      "fonte": "[FB]",
-      "nome": "Sítio Colibri"
-    },
-    {
-      "id": "revelando",
-      "status": "aprovado",
-      "fonte": "[FB]",
-      "nome": "Festival Revelando São Bento"
+      "fonte": "[FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Sítio Colibri",
+      "cidade": "brazopolis"
     },
     {
       "id": "carnabraz",
       "status": "aprovado",
-      "fonte": "[IG] [FB]",
-      "nome": "Carnabraz"
+      "fonte": "[IG] [FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Carnabraz",
+      "cidade": "brazopolis"
     },
     {
-      "id": "afro-braz",
+      "id": "afrobraz",
       "status": "aprovado",
-      "fonte": "[IG] post da Prefeitura",
-      "nome": "Afro Braz"
+      "fonte": "[IG] post da Prefeitura · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Afrobraz",
+      "cidade": "brazopolis",
+      "nota": "Nome como está no percurso aprovado (antes: Afro Braz)."
     },
     {
       "id": "romeu-julieta",
       "status": "aprovado",
-      "fonte": "[FB]",
-      "nome": "Festival Romeu e Julieta"
+      "fonte": "[FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Festival Romeu e Julieta",
+      "cidade": "brazopolis"
     },
     {
       "id": "food-fest",
       "status": "aprovado",
-      "fonte": "[FB]",
-      "nome": "Food Fest de Brazópolis"
+      "fonte": "[FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Food Fest",
+      "cidade": "brazopolis",
+      "nota": "Nome como está no percurso aprovado (antes: Food Fest de Brazópolis)."
     },
     {
       "id": "musica-na-praca",
       "status": "aprovado",
-      "fonte": "[FB]",
-      "nome": "Música na Praça"
+      "fonte": "[FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Música na Praça",
+      "cidade": "brazopolis"
     },
     {
       "id": "praca-matriz",
       "status": "aprovado",
-      "fonte": "[FB]",
-      "nome": "Praça da Matriz"
+      "fonte": "[FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Praça Matriz",
+      "cidade": "brazopolis",
+      "nota": "Nome como está no percurso aprovado (antes: Praça da Matriz)."
     },
     {
       "id": "lar-crianca",
       "status": "aprovado",
-      "fonte": "[FB]",
-      "nome": "Lar da Criança Monsenhor Noronha"
-    },
-    {
-      "id": "espaco-goma",
-      "status": "aprovado",
-      "fonte": "[Wallancy]",
-      "nome": "Espaço Goma",
-      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
-    },
-    {
-      "id": "jybaa",
-      "status": "aprovado",
-      "fonte": "[Wallancy]",
-      "nome": "Jybaa",
-      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
-    },
-    {
-      "id": "bar-do-tiao",
-      "status": "aprovado",
-      "fonte": "[Wallancy]",
-      "nome": "Bar do Tião",
-      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
-    },
-    {
-      "id": "bloco-da-barra",
-      "status": "aprovado",
-      "fonte": "[Wallancy]",
-      "nome": "Bloco da Barra",
-      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
+      "fonte": "[FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Lar da Criança",
+      "cidade": "brazopolis",
+      "nota": "Nome como está no percurso aprovado (antes: Lar da Criança Monsenhor Noronha)."
     },
     {
       "id": "picoos",
       "status": "aprovado",
-      "fonte": "[Wallancy]",
+      "fonte": "[Wallancy] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
       "nome": "Picoos Bar",
-      "nota": "Revisado e aprovado por Wallancy Raniery em 10/12/2026."
+      "cidade": "santa-rita"
+    },
+    {
+      "id": "espaco-goma",
+      "status": "aprovado",
+      "fonte": "[Wallancy] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Espaço Goma",
+      "cidade": "itajuba"
+    },
+    {
+      "id": "jybaa",
+      "status": "aprovado",
+      "fonte": "[Wallancy] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Jybaa",
+      "cidade": "itajuba"
+    },
+    {
+      "id": "vizz",
+      "status": "aprovado",
+      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "VIZZ Festival",
+      "cidade": "itajuba"
+    },
+    {
+      "id": "bar-do-tiao",
+      "status": "aprovado",
+      "fonte": "[Wallancy] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Bar do Tião",
+      "cidade": "sao-bento"
+    },
+    {
+      "id": "bloco-na-barra",
+      "status": "aprovado",
+      "fonte": "[Wallancy] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Bloco na Barra",
+      "cidade": "sao-bento",
+      "nota": "Nome como está no percurso aprovado (antes: Bloco da Barra)."
+    },
+    {
+      "id": "reveillon-sao-bento",
+      "status": "aprovado",
+      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Réveillon de São Bento",
+      "cidade": "sao-bento"
+    },
+    {
+      "id": "loja-do-alemao",
+      "status": "aprovado",
+      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Loja do Alemão",
+      "cidade": "paraisopolis"
+    },
+    {
+      "id": "frobraz",
+      "status": "aprovado",
+      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "Frobraz",
+      "cidade": "brazopolis"
     }
   ],
   "nav": {

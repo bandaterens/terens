@@ -4,6 +4,7 @@
 // inventa texto: os rótulos são as palavras do menu e o resto vem de conteudo/*.json.
 // data-luz: cor da luz de palco da seção (vem da foto que está nela; sem foto, o amarelo da Teréns).
 import { html } from '../../scripts/lib/html.mjs';
+import { cartografia, etapasDoPercurso } from './cartografia.mjs';
 
 const usaveis = (ctx, lista, onde) => (lista ?? []).filter((i) => ctx.usar(i, `${onde}[${i.id}]`));
 const AMARELO = '#FDEC00';
@@ -125,22 +126,30 @@ export function banda(ctx) {
   };
 }
 
-// Shows: a lista de casas (Sideral Café em primeiro) e, logo abaixo, o pedido. O botão abre o
-// WhatsApp com a mensagem pronta; nada é guardado nem enviado sozinho. O número não aparece na tela:
-// só existe no link e no atributo que o formulário usa.
+// Shows: a Estrada de Shows (cartografia.mjs) e, depois dela, o pedido. A estrada é desenhada em SVG
+// (só decoração, escondida dos leitores de tela); o percurso de verdade é a lista por cidade, lida
+// pelos leitores de tela. O pedido não é uma parada: vem depois da jornada. O botão abre o WhatsApp
+// com a mensagem pronta; nada é guardado nem enviado sozinho. O número não aparece na tela.
 export function shows(ctx) {
   const lu = ctx.c.lugares;
+  const cidades = usaveis(ctx, lu.cidades, 'lugares.cidades');
   const lugares = ctx.usar(lu.titulo, 'lugares.titulo') ? usaveis(ctx, lu.lista, 'lugares.lista') : [];
+  const etapas = etapasDoPercurso(lugares, cidades);
+  const retorno = ctx.usar(lu.retorno, 'lugares.retorno') ? lu.retorno.texto : null;
+  const mapa = cartografia(etapas, { retorno });
   const c = ctx.c.site.contato;
-  if (!lugares.length && !ctx.contatoLiberado) return null;
+  if (!mapa && !ctx.contatoLiberado) return null;
   return {
     id: 'shows', nav: 'Shows',
     html: html`<section class="secao secao--shows" id="shows" data-luz="${AMARELO}" aria-labelledby="titulo-shows">
-  <div class="secao__miolo shows">
-    <h2 class="rotulo" id="titulo-shows">${lu.titulo.texto}</h2>
-    <div class="jornada" data-jornada>
-    ${lugares.length > 0 && html`<ol class="estrada">${lugares.map((x) => html`<li class="parada"><span class="parada__ponto" data-ponto aria-hidden="true"></span><span class="parada__nome">${x.nome}</span></li>`)}</ol>`}
-    ${ctx.contatoLiberado && html`<div class="parada parada--pedido"><span class="parada__ponto" data-ponto aria-hidden="true"></span><form class="painel pedido" id="pedido" data-pedido data-whatsapp="${c.whatsapp}" novalidate>
+  <div class="secao__miolo shows"><h2 class="rotulo" id="titulo-shows">${lu.titulo.texto}</h2></div>
+  ${mapa && html`<div class="jornada" data-jornada>
+    ${mapa.largo}
+    ${mapa.mini}
+    ${mapa.estreito}
+    <ol class="percurso visualmente-oculto">${etapas.map((e) => html`<li class="percurso__etapa" data-cidade="${e.cidade.id}"><h3 class="percurso__cidade">${e.retorno && retorno && `${retorno} `}${e.cidade.nome}, ${e.cidade.uf}</h3><ol>${e.paradas.map((p) => html`<li class="percurso__parada" data-id="${p.id}">${p.nome}</li>`)}</ol></li>`)}</ol>
+  </div>`}
+  ${ctx.contatoLiberado && html`<div class="secao__miolo shows__pedido"><form class="painel pedido" id="pedido" data-pedido data-whatsapp="${c.whatsapp}" novalidate>
       <label class="campo">Nome <input name="nome" autocomplete="name" required></label>
       <label class="campo">Data <input name="data" type="date"></label>
       <label class="campo">Cidade <input name="cidade" autocomplete="address-level2"></label>
@@ -148,8 +157,6 @@ export function shows(ctx) {
       <p class="pedido__erro" data-pedido-erro role="alert"></p>
       <a class="botao pedido__enviar" href="https://wa.me/${c.whatsapp}" data-pedido-enviar rel="noopener noreferrer" target="_blank">Chamar para tocar<span class="visualmente-oculto"> (abre o WhatsApp em nova aba)</span></a>
     </form></div>`}
-    </div>
-  </div>
 </section>`,
   };
 }

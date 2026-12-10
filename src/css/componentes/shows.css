@@ -1,51 +1,53 @@
 @layer componentes {
-  /* Shows: as casas em composição tipográfica (Sideral Café em primeiro, aceso) e o pedido num painel de vidro. */
-  .shows { display: grid; }
-  /* Por onde já passamos: uma estrada que se desenha conforme a página desce (jornada.mjs).
-     Cada lugar é uma parada que acende em amarelo quando a linha chega; o pedido é a próxima parada.
-     Vertical no celular; em zigue-zague (vai e volta, quatro por trecho) no computador.
+  /* Estrada de Shows: a cartografia da trajetória (cartografia.mjs + jornada.mjs).
+     Computador: o mapa desenhado, mais largo que o texto. Celular: o mapa pequeno da região e a
+     estrada em faixa. Os desenhos escalam por inteiro (nomes e estrada juntos), então nunca se
+     sobrepõem; cada um só aparece na largura para a qual foi composto.
+     A estrada se acende conforme a página desce; cada parada acende quando a luz chega nela.
      Sem JS ou com movimento reduzido: tudo aceso e parado. */
-  .jornada { position: relative; --ponto: 1rem; }
-  .jornada__estrada { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .estrada__trilho { fill: none; stroke: color-mix(in srgb, var(--papel) 18%, transparent); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; stroke-linejoin: round; }
-  .estrada__luz {
-    fill: none; stroke: var(--amarelo); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
-    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--amarelo) 55%, transparent));
-  }
-  .estrada { position: relative; display: grid; margin: 0; padding: 0; list-style: none; }
-  .parada { position: relative; display: flex; align-items: center; gap: 1.1rem; min-height: 3.5rem; }
-  .parada__ponto {
-    flex: none; width: var(--ponto); height: var(--ponto); border-radius: 50%;
-    border: 2px solid var(--amarelo); background: var(--amarelo);
-    box-shadow: 0 0 0 .35rem var(--grafite-fundo), 0 0 1.25rem color-mix(in srgb, var(--amarelo) 60%, transparent);
-    transition: background-color .5s, border-color .5s, box-shadow .5s;
-  }
-  .parada__nome { font-size: var(--t3); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; transition: opacity .6s, color .6s; }
-  .parada:first-child .parada__nome { color: var(--amarelo); }
-  .jornada--viva .parada:not(.parada--acesa) .parada__ponto {
-    background: var(--grafite-fundo); border-color: color-mix(in srgb, var(--papel) 35%, transparent);
-    box-shadow: 0 0 0 .35rem var(--grafite-fundo);
-  }
-  .jornada--viva .parada:not(.parada--acesa) .parada__nome { opacity: .32; }
-
-  .parada--pedido { display: grid; gap: 1.25rem; margin-block-start: 2.5rem; min-height: 0; }
-  .parada--pedido .parada__ponto { position: relative; left: 0; }
-  .parada--pedido .painel { margin-block-start: 0; }
-
+  .jornada { position: relative; width: min(100%, 70rem); margin: clamp(2rem, 4vw, 3.5rem) auto 0; }
+  .mapa { display: block; width: 100%; height: auto; overflow: visible; }
+  .mapa--largo { display: none; }
+  .mapa--mini, .mapa--estreito { max-width: 24rem; margin-inline: auto; }
+  .mapa--mini { margin-block-end: 1.5rem; }
   @media (min-width: 60rem) {
-    .estrada { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; row-gap: 3.25rem; }
-    .parada { flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding-inline: .5rem; }
-    .parada__nome { font-size: var(--t2); }
-    .parada:first-child .parada__nome { font-size: var(--t3); }
-    /* Vai e volta: os trechos pares correm da direita para a esquerda. */
-    .parada:nth-child(8n+1) { grid-column: 1; } .parada:nth-child(8n+2) { grid-column: 2; }
-    .parada:nth-child(8n+3) { grid-column: 3; } .parada:nth-child(8n+4) { grid-column: 4; }
-    .parada:nth-child(8n+5) { grid-column: 4; } .parada:nth-child(8n+6) { grid-column: 3; }
-    .parada:nth-child(8n+7) { grid-column: 2; } .parada:nth-child(8n+8) { grid-column: 1; }
-    .parada--pedido { margin-block-start: 4rem; justify-items: start; text-align: start; }
-    .parada--pedido .parada__ponto { left: var(--x, 50%); translate: -50% 0; }
-    .parada--pedido .painel { justify-self: stretch; }
+    .mapa--largo { display: block; }
+    .mapa--mini, .mapa--estreito { display: none; }
   }
+
+  .estrada__trilho { fill: none; stroke: color-mix(in srgb, var(--papel) 22%, transparent); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; stroke-linejoin: round; }
+  .estrada__luz {
+    fill: none; stroke: var(--amarelo); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1 1; stroke-dashoffset: 0;
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--amarelo) 55%, transparent));
+  }
+  .mapa--estreito .estrada__trilho, .mapa--mini .estrada__trilho { stroke-width: 1.6; stroke-dasharray: 1.5 6; }
+  .mapa--estreito .estrada__luz { stroke-width: 2.2; }
+  .mapa--mini .estrada__luz { stroke-width: 1.8; }
+
+  .mapa__parada circle {
+    fill: var(--amarelo); stroke: var(--grafite-fundo); stroke-width: 3; paint-order: stroke;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--amarelo) 60%, transparent));
+    transition: fill .5s, filter .5s;
+  }
+  /* Tamanhos dos nomes: medidas do desenho (atributo font-size no SVG, em unidades do viewBox), que
+     escalam junto com a estrada; por isso não usam os tokens de tamanho do texto da página. */
+  .mapa__nome { fill: var(--papel); font-family: var(--fonte-texto); font-weight: 500; letter-spacing: -.005em; transition: fill-opacity .6s, fill .6s; }
+  .mapa__parada--inicio .mapa__nome, .mapa__parada--fim .mapa__nome { fill: var(--amarelo); font-weight: 700; }
+  .mapa__cidade { fill: var(--papel); font-family: var(--fonte-nome); font-weight: 400; letter-spacing: .015em; transition: fill-opacity .6s; }
+  .mapa__uf, .mapa__retorno { fill: var(--texto-suave); font-family: var(--fonte-texto); font-weight: 600; letter-spacing: .16em; }
+  .mapa__retorno { text-transform: uppercase; fill: var(--amarelo); }
+  .mapa__nome-cidade { fill: var(--papel); font-family: var(--fonte-nome); font-weight: 400; letter-spacing: .03em; }
+  .mapa__norte path { fill: none; stroke: color-mix(in srgb, var(--papel) 45%, transparent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .mapa__norte text { fill: color-mix(in srgb, var(--papel) 55%, transparent); font-family: var(--fonte-texto); font-weight: 600; letter-spacing: .1em; }
+
+  /* Antes de a luz chegar: ponto apagado e nome em meia-luz. */
+  .jornada--viva .mapa__parada:not(.acesa) circle { fill: var(--grafite-fundo); stroke: color-mix(in srgb, var(--papel) 40%, transparent); stroke-width: 1.6; filter: none; }
+  .jornada--viva .mapa__parada:not(.acesa) .mapa__nome,
+  .jornada--viva .mapa__parada:not(.acesa) .mapa__nome-cidade,
+  .jornada--viva .mapa__marco:not(.acesa) .mapa__cidade { fill-opacity: .32; }
+
+  .shows__pedido { margin-block-start: clamp(3rem, 6vw, 5rem); }
 
   .painel {
     padding: 1.5rem;

@@ -30,11 +30,13 @@ for (const modo of ['previa', 'rascunho']) {
     assert.ok(!/Praças, festivais, casamentos/.test(t), 'sem a frase de atuação');
     assert.ok(!/só depois que você escolhe tocar|modo de privacidade aprimorada/.test(t), 'sem explicação técnica do player');
     assert.ok(!/autoplay/.test(h), 'sem reprodução automática');
-    const lugares = [...h.matchAll(/<span class="parada__nome">([^<]+)/g)].map((m) => m[1]);
-    assert.equal(lugares[0], 'Sideral Café', 'Sideral Café em primeiro lugar');
+    const lugares = [...h.matchAll(/<li class="percurso__parada" data-id="[^"]+">([^<]+)/g)].map((m) => m[1]);
+    assert.equal(lugares[0], 'Sideral', 'Sideral em primeiro lugar');
+    assert.equal(lugares.at(-1), 'Frobraz', 'Frobraz por último');
     if (modo === 'previa') assert.ok(!/class="pendente"|faixa-rascunho|facebook\.com/.test(h), 'prévia sem marcas de pendência nem itens "fora"');
-    // As 5 casas revisadas e aprovadas por Wallancy Raniery em 10/12/2026 aparecem, depois do Sideral Café.
-    for (const n of ['Espaço Goma', 'Jybaa', 'Bar do Tião', 'Bloco da Barra', 'Picoos Bar']) assert.ok(lugares.includes(n), n);
+    // Percurso aprovado por Wallancy Raniery em 10/12/2026: 22 registros.
+    assert.equal(lugares.length, 22);
+    for (const n of ['Espaço Goma', 'Jybaa', 'Bar do Tião', 'Bloco na Barra', 'Picoos Bar']) assert.ok(lugares.includes(n), n);
   });
 }
 

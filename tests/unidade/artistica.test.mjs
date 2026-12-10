@@ -18,7 +18,8 @@ const visivel = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<he
 test('CSS: no máximo duas fontes (locais, woff2, com OFL) e quatro tamanhos além do logotipo', () => {
   const css = fs.readdirSync(path.join(RAIZ, 'src/css'), { recursive: true }).filter((f) => f.endsWith('.css'))
     .map((f) => fs.readFileSync(path.join(RAIZ, 'src/css', f), 'utf8')).join('\n');
-  const familias = new Set([...css.matchAll(/font-family:\s*"?([^";]+?)"?;/g)].map((m) => m[1]));
+  // var(--fonte-texto) / var(--fonte-nome) são os tokens das duas fontes (tokens.css), não famílias novas.
+  const familias = new Set([...css.matchAll(/font-family:\s*"?([^";]+?)"?;/g)].map((m) => m[1]).filter((v) => !/^var\(--fonte-(texto|nome)\)$/.test(v)));
   assert.deepEqual([...familias].sort(), ['Archivo', 'Bebas Neue']);
   for (const m of css.matchAll(/src:\s*url\("([^"]+)"\)/g)) assert.match(m[1], /\.woff2$/);
   for (const pasta of ['archivo', 'bebas-neue']) assert.ok(fs.existsSync(path.join(RAIZ, 'src/fontes', pasta, 'OFL.txt')));

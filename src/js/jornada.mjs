@@ -1,99 +1,67 @@
-// Por onde já passamos: a estrada se desenha conforme a página desce e cada parada acende quando a
-// linha chega nela. O traço liga os pontos na ordem do conteúdo (Sideral Café primeiro) e termina no
-// pedido, a próxima parada. Com movimento reduzido: estrada inteira e tudo aceso, parado.
-const SVG = 'http://www.w3.org/2000/svg';
+// Estrada de Shows: a luz percorre a estrada conforme a página desce e cada parada acende quando a
+// luz chega nela (o Sideral já começa aceso; a Frobraz é a última). Cada desenho traz, em cada
+// parada, data-l (onde ela fica na estrada, de 0 a 1) e data-t (em que ponto do avanço ela acende):
+//   - mapa largo (computador): o avanço é a passagem do mapa pela tela;
+//   - faixa (celular): o avanço é a altura da linha de leitura (70% da tela) dentro da faixa;
+//   - mapa pequeno da região (celular): acompanha a faixa, cidade por cidade.
+// Com movimento reduzido: a estrada inteira e tudo aceso, parado. Sem JS: tudo aceso (CSS).
+
+// Interpolação linear entre os pares [t, l] (ordenados por t).
+function interpolar(pares, t) {
+  if (!pares.length) return 1;
+  if (t <= pares[0][0]) return pares[0][1];
+  for (let i = 1; i < pares.length; i++) {
+    const [t0, l0] = pares[i - 1];
+    const [t1, l1] = pares[i];
+    if (t <= t1) return t1 === t0 ? l1 : l0 + ((t - t0) / (t1 - t0)) * (l1 - l0);
+  }
+  return 1;
+}
 
 export function iniciarJornada(secao) {
   const jornada = secao?.querySelector('[data-jornada]');
-  const pontos = jornada ? [...jornada.querySelectorAll('[data-ponto]')] : [];
-  if (pontos.length < 2) return;
-  const paradas = pontos.map((p) => p.parentElement);
+  if (!jornada) return;
   const parado = matchMedia('(prefers-reduced-motion: reduce)');
-  const pontoDoPedido = jornada.querySelector('.parada--pedido [data-ponto]');
-
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('class', 'jornada__estrada');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('focusable', 'false');
-  const trilho = document.createElementNS(SVG, 'path');
-  trilho.setAttribute('class', 'estrada__trilho');
-  const luz = document.createElementNS(SVG, 'path');
-  luz.setAttribute('class', 'estrada__luz');
-  svg.append(trilho, luz);
-  jornada.prepend(svg);
+  const mapas = Object.fromEntries([...jornada.querySelectorAll('[data-mapa]')].map((svg) => {
+    const marcas = [...svg.querySelectorAll('[data-l]')];
+    const pares = marcas
+      .map((el) => [Number(el.dataset.t), Number(el.dataset.l)])
+      .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    return [svg.dataset.mapa, { svg, luz: svg.querySelector('.estrada__luz'), marcas, pares }];
+  }));
+  if (!Object.keys(mapas).length) return;
   jornada.classList.add('jornada--viva');
 
-  let total = 0;
-  let marcos = [];
-  let inicioY = 0;
-  let fimY = 1;
-
-  const centro = (el, caixa) => {
-    const r = el.getBoundingClientRect();
-    return [r.left + r.width / 2 - caixa.left, r.top + r.height / 2 - caixa.top];
-  };
-
-  // Indice de cada parada dentro da linha (a linha ganha cantos extras nas curvas).
-  let indices = [];
-
-  function medir() {
-    const caixa = jornada.getBoundingClientRect();
-    // No zigue-zague, cada parada ocupa uma coluna: as curvas e a descida até o pedido passam pela
-    // borda da coluna, nunca por cima dos nomes (que ficam embaixo dos pontos).
-    const meia = paradas[0].getBoundingClientRect().width / 2;
-    const zigue = meia * 2 < caixa.width * 0.6;
-    const lado = (x) => (x > caixa.width / 2 ? 1 : -1);
-    if (pontoDoPedido) {
-      const base = pontoDoPedido.parentElement.getBoundingClientRect();
-      const [x] = centro(pontos[pontos.length - 2], caixa);
-      const alvo = zigue ? x + lado(x) * meia : x;
-      pontoDoPedido.style.setProperty('--x', `${alvo - (base.left - caixa.left)}px`);
-    }
-    const base = pontos.map((p) => centro(p, caixa));
-    const pts = [base[0]];
-    indices = [0];
-    for (let i = 1; i < base.length; i++) {
-      const [x0, y0] = base[i - 1];
-      const [x1, y1] = base[i];
-      if (zigue && Math.abs(y1 - y0) > 4) {
-        const borda = Math.abs(x1 - x0) < 4 ? x0 + lado(x0) * meia : x1;
-        pts.push([borda, y0], [borda, y1]);
-      }
-      if (pts.at(-1)[0] !== x1 || pts.at(-1)[1] !== y1) pts.push([x1, y1]);
-      indices.push(pts.length - 1);
-    }
-    svg.setAttribute('viewBox', `0 0 ${caixa.width} ${caixa.height}`);
-    const d = `M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')}`;
-    trilho.setAttribute('d', d);
-    luz.setAttribute('d', d);
-    const acumulado = [0];
-    for (let i = 1; i < pts.length; i++) acumulado.push(acumulado[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    marcos = indices.map((k) => acumulado[k]);
-    total = acumulado.at(-1);
-    inicioY = pts[0][1];
-    fimY = pts.at(-1)[1];
-    luz.style.strokeDasharray = `${total} ${total}`;
-    atualizar();
+  const limita = (x) => Math.min(1, Math.max(0, x));
+  function acender(mapa, l) {
+    if (!mapa) return;
+    mapa.luz.style.strokeDashoffset = String(1 - l);
+    for (const el of mapa.marcas) el.classList.toggle('acesa', Number(el.dataset.l) <= l + 0.0005);
   }
 
   function atualizar() {
-    let p = 1;
-    if (!parado.matches) {
-      // A ponta da estrada acompanha uma linha a 70% da altura da tela.
-      const topo = jornada.getBoundingClientRect().top;
-      p = Math.min(1, Math.max(0, (innerHeight * 0.7 - topo - inicioY) / Math.max(1, fimY - inicioY)));
+    const h = innerHeight;
+    const { largo, estreito, mini } = mapas;
+    if (parado.matches) { Object.values(mapas).forEach((m) => acender(m, 1)); return; }
+    if (largo) {
+      const r = largo.svg.getBoundingClientRect();
+      // Começa quando o topo do mapa passa de 80% da tela; termina quando o fim do mapa chega a 60%.
+      const t = r.height ? limita((h * 0.8 - r.top) / (r.height + h * 0.2)) : 1;
+      acender(largo, interpolar(largo.pares, t));
     }
-    const feito = p * total;
-    luz.style.strokeDashoffset = `${total - feito}`;
-    paradas.forEach((el, i) => el.classList.toggle('parada--acesa', marcos[i] <= feito + 1));
+    if (estreito) {
+      const r = estreito.svg.getBoundingClientRect();
+      const t = r.height ? limita((h * 0.7 - r.top) / r.height) : 1;
+      const l = interpolar(estreito.pares, t);
+      acender(estreito, l);
+      if (mini) acender(mini, interpolar(mini.pares, l));
+    }
   }
 
   let quadro = 0;
-  const pedir = (f) => () => { cancelAnimationFrame(quadro); quadro = requestAnimationFrame(f); };
-  addEventListener('scroll', pedir(atualizar), { passive: true });
-  if ('ResizeObserver' in window) new ResizeObserver(pedir(medir)).observe(jornada);
-  else addEventListener('resize', pedir(medir));
-  parado.addEventListener?.('change', medir);
-  document.fonts?.ready.then(medir);
-  medir();
+  const pedir = () => { cancelAnimationFrame(quadro); quadro = requestAnimationFrame(atualizar); };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  parado.addEventListener?.('change', atualizar);
+  atualizar();
 }

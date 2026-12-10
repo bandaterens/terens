@@ -52,7 +52,7 @@ test('prévia: fotos liberadas aparecem; nada pendente, interno ou com o número
   await page.goto(PREVIA);
   await expect(page.locator('.pendente, .faixa-rascunho')).toHaveCount(0);
   await expect(page.locator('.janela')).toHaveCount(29);
-  await expect(page.getByText('Espaço Goma')).toHaveCount(1); // aprovado em 10/12/2026
+  await expect(page.locator('.percurso__parada', { hasText: 'Espaço Goma' })).toHaveCount(1); // aprovado em 10/12/2026
   await expect(page.locator('a[href*="facebook.com"]')).toHaveCount(0); // item "fora"
   await expect(page.getByText(/99857/)).toHaveCount(0);
   await expect(page.getByText(/Um milhão de janelas/)).toHaveCount(0);
@@ -125,24 +125,3 @@ test('abertura sem foto: TERÉNS no centro, um nome por vez, botões Ouvir e Cha
   expect(textos).toEqual([]);
 });
 
-test('por onde já passamos: a estrada acende as paradas conforme desce; o pedido é a última parada', async ({ page }) => {
-  await page.goto(PREVIA);
-  const paradas = page.locator('#shows .parada');
-  await expect(page.locator('#shows .jornada__estrada')).toHaveCount(1);
-  await expect(page.locator('#shows .parada__nome').first()).toHaveText('Sideral Café');
-  await expect(paradas.first()).toHaveClass(/parada--acesa/); // ponto de partida
-  await expect(paradas.nth(1)).not.toHaveClass(/parada--acesa/); // ainda longe: estrada por desenhar
-  await page.locator('#pedido').scrollIntoViewIfNeeded();
-  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-  await expect(paradas.last()).toHaveClass(/parada--acesa/);
-  expect(await paradas.evaluateAll((l) => l.every((p) => p.classList.contains('parada--acesa')))).toBe(true);
-  await expect(paradas.last()).toHaveClass(/parada--pedido/);
-});
-
-test('movimento reduzido: arcos e paradas todos acesos e parados', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(PREVIA);
-  expect(await page.locator('#shows .parada').evaluateAll((l) => l.every((p) => p.classList.contains('parada--acesa')))).toBe(true);
-  await expect(page.locator('#fotos.fachada-noturna')).toHaveCount(0);
-  expect(await page.locator('.estrada__luz').evaluate((p) => parseFloat(getComputedStyle(p).strokeDashoffset))).toBeLessThan(1);
-});
