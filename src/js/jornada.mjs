@@ -1,5 +1,5 @@
 // Estrada de Shows: a luz percorre a estrada conforme a página desce e cada parada acende quando a
-// luz chega nela (o Sideral já começa aceso; a Frobraz é a última). Cada desenho traz, em cada
+// luz chega nela (o Sideral já começa aceso; o AfroBraz é o último). Cada desenho traz, em cada
 // parada, data-l (onde ela fica na estrada, de 0 a 1) e data-t (em que ponto do avanço ela acende):
 //   - mapa largo (computador): o avanço é a passagem do mapa pela tela;
 //   - faixa (celular): o avanço é a altura da linha de leitura (70% da tela) dentro da faixa;

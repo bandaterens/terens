@@ -1,12 +1,12 @@
 # 0012 · Estrada de Shows: cartografia da trajetória
 
-**Situação:** implementada em 10/12/2026 e aguardando a homologação visual de Wallancy Raniery (sem commit
-nem push até a aprovação).
+**Situação:** implementada, homologada por Wallancy Raniery e publicada em 10/12/2026; corrigida no mesmo
+dia (AfroBraz, ver abaixo).
 
 **Contexto.** A seção "Por onde já passamos" deixa o zigue-zague e passa a ser um mapa desenhado à mão,
-guiado pela posição real das cidades. O percurso aprovado por Wallancy Raniery tem cinco cidades e 22
-registros: Brazópolis (13, começando obrigatoriamente pelo Sideral), Santa Rita do Sapucaí (1), Itajubá (3),
-São Bento do Sapucaí (3), Paraisópolis (1) e o retorno a Brazópolis com a Frobraz, a última parada.
+guiado pela posição real das cidades. O percurso aprovado por Wallancy Raniery tem cinco cidades e 21
+registros: Brazópolis (12, começando obrigatoriamente pelo Sideral), Santa Rita do Sapucaí (1), Itajubá (3),
+São Bento do Sapucaí (3), Paraisópolis (1) e o retorno a Brazópolis com o AfroBraz, a última parada.
 O Tarta ficou fora (nome oficial não confirmado). O Festival Revelando São Bento, que estava na lista
 anterior, não faz parte do percurso aprovado e saiu.
 
@@ -15,17 +15,17 @@ anterior, não faz parte do percurso aprovado e saiu.
   cidade de cada lugar, `retorno`); o agrupamento (`etapasDoPercurso`: lugares seguidos da mesma cidade
   formam uma etapa; voltar a uma cidade já visitada é um retorno); e a composição
   (`src/secoes/cartografia.mjs`).
-- Os nomes seguem a grafia do percurso aprovado. Oito mudaram em relação à lista anterior (cada item
+- Os nomes seguem a grafia do percurso aprovado. Sete mudaram em relação à lista anterior (cada item
   guarda a grafia antiga em `nota`): Sideral Café → Sideral; Bar do Dito Cavichi → Bar do Dito Kavick;
-  Brother’s Adega → Brothers Adega; Afro Braz → Afrobraz; Food Fest de Brazópolis → Food Fest;
+  Brother’s Adega → Brothers Adega; Food Fest de Brazópolis → Food Fest;
   Praça da Matriz → Praça Matriz; Lar da Criança Monsenhor Noronha → Lar da Criança; Bloco da Barra →
-  Bloco na Barra. Novos: VIZZ Festival, Réveillon de São Bento, Loja do Alemão e Frobraz.
+  Bloco na Barra. Novos: VIZZ Festival, Réveillon de São Bento, Loja do Alemão. O antigo "Afro Braz" passou a ser AfroBraz, a última parada.
 - **Computador (a partir de 960 px):** um mapa em SVG, mais largo que o texto (até 70rem). As cidades estão
   nas posições reais, com o leste–oeste levemente esticado para acomodar os nomes. O teste de direções
   confere que, entre quaisquer duas cidades, o rumo desenhado fica a até 35° do real. Brazópolis é um laço
   em volta do nome da cidade: começa no Sideral, dá a volta e sai para o norte; a estrada vai a Santa
   Rita, desce a leste até Itajubá, corta para sudoeste até São Bento, sobe a noroeste até Paraisópolis e
-  volta a Brazópolis. A Frobraz fica ao lado do Sideral, fechando o laço.
+  volta a Brazópolis. O AfroBraz fica ao lado do Sideral, fechando o laço.
 - **Celular (até 959 px):** não é o mapa do computador reduzido. Em cima, um mapa pequeno da região em
   proporção real (só as cidades e o caminho). Embaixo, a estrada em faixa, como os mapas de estrada
   antigos: de cima para baixo, na ordem do percurso. A coluna de cada cidade fica na sua longitude, e
@@ -45,3 +45,9 @@ anterior, não faz parte do percurso aprovado e saiu.
 **Testes.** `tests/unidade/estrada.test.mjs` cobre os dados, o agrupamento, a composição e as direções.
 `tests/e2e/estrada.spec.mjs` cobre o percurso, a luz, o movimento reduzido e, de 320 a 1440 px, que não há
 sobreposição entre nomes, nem entre nomes e estrada, que nada sai do desenho e que não há rolagem lateral.
+
+**Correção (10/12/2026).** Wallancy Raniery corrigiu o nome do evento que encerra a jornada: é **AfroBraz**,
+e não Frobraz. O AfroBraz é um único evento, então a ocorrência duplicada ("Afrobraz") no primeiro
+agrupamento de Brazópolis saiu, e ele ficou só como a última parada, no retorno a Brazópolis. O percurso
+passou a ter 21 registros. A cartografia, as animações e a identidade visual não mudaram; o ponto que a
+duplicata ocupava no laço de Brazópolis apenas deixou de existir.

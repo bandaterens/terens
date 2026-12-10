@@ -1,35 +1,35 @@
-// Estrada de Shows (10/12/2026): a cartografia da trajetória. Confere o percurso aprovado (22 registros,
-// cinco cidades, do Sideral à Frobraz), a luz que acende conforme a página desce, o movimento reduzido,
+// Estrada de Shows (10/12/2026): a cartografia da trajetória. Confere o percurso aprovado (21 registros,
+// cinco cidades, do Sideral ao AfroBraz), a luz que acende conforme a página desce, o movimento reduzido,
 // o pedido depois da jornada (não é parada) e, de 320 a 1440 px, que nomes e estrada não se sobrepõem,
 // que nada sai do desenho e que não há rolagem horizontal.
 import { test, expect } from '@playwright/test';
 import { PREVIA } from './apoio.mjs';
 
 const PERCURSO = [
-  ['Brazópolis, MG', ['Sideral', 'Central Bar', 'Cervejaria Seu Bento', 'Bar do Dito Kavick', 'Brothers Adega', 'Sítio Colibri', 'Carnabraz', 'Afrobraz', 'Festival Romeu e Julieta', 'Food Fest', 'Música na Praça', 'Praça Matriz', 'Lar da Criança']],
+  ['Brazópolis, MG', ['Sideral', 'Central Bar', 'Cervejaria Seu Bento', 'Bar do Dito Kavick', 'Brothers Adega', 'Sítio Colibri', 'Carnabraz', 'Festival Romeu e Julieta', 'Food Fest', 'Música na Praça', 'Praça Matriz', 'Lar da Criança']],
   ['Santa Rita do Sapucaí, MG', ['Picoos Bar']],
   ['Itajubá, MG', ['Espaço Goma', 'Jybaa', 'VIZZ Festival']],
   ['São Bento do Sapucaí, SP', ['Bar do Tião', 'Bloco na Barra', 'Réveillon de São Bento']],
   ['Paraisópolis, MG', ['Loja do Alemão']],
-  ['Retorno a Brazópolis, MG', ['Frobraz']],
+  ['Retorno a Brazópolis, MG', ['AfroBraz']],
 ];
 
 // Mapa visível na largura atual (o do computador ou a faixa do celular).
 const visivel = (page) => page.locator('[data-mapa="largo"], [data-mapa="estreito"]').locator('visible=true');
 
-test('percurso aprovado: cinco cidades, 22 registros, do Sideral à Frobraz, agrupados por cidade', async ({ page }) => {
+test('percurso aprovado: cinco cidades, 21 registros, do Sideral ao AfroBraz, agrupados por cidade', async ({ page }) => {
   await page.goto(PREVIA);
   const etapas = await page.locator('.percurso__etapa').evaluateAll((l) => l.map((e) => [e.querySelector('h3').textContent, [...e.querySelectorAll('li')].map((p) => p.textContent)]));
   expect(etapas).toEqual(PERCURSO);
   expect(new Set(etapas.map(([c]) => c.replace('Retorno a ', ''))).size).toBe(5);
-  expect(etapas.flatMap(([, p]) => p)).toHaveLength(22);
+  expect(etapas.flatMap(([, p]) => p)).toHaveLength(21);
   await expect(page.getByText('Tarta')).toHaveCount(0);
-  // Os dois desenhos trazem as mesmas 22 paradas, na mesma ordem.
+  // Os dois desenhos trazem as mesmas 21 paradas, na mesma ordem.
   for (const m of ['largo', 'estreito']) {
     const ids = await page.locator(`[data-mapa="${m}"] .mapa__parada`).evaluateAll((l) => l.map((g) => g.dataset.id));
-    expect(ids).toHaveLength(22);
+    expect(ids).toHaveLength(21);
     expect(ids[0]).toBe('sideral');
-    expect(ids.at(-1)).toBe('frobraz');
+    expect(ids.at(-1)).toBe('afrobraz');
   }
   // A lista é para leitores de tela; os desenhos são decoração (escondidos deles).
   await expect(page.locator('[data-mapa]')).toHaveCount(3);
@@ -47,7 +47,7 @@ test('a luz percorre a estrada conforme a página desce; o pedido vem depois e n
   await page.evaluate((y) => scrollTo(0, y), meio);
   await expect.poll(() => paradas.evaluateAll((l) => l.filter((p) => p.classList.contains('acesa')).length)).toBeGreaterThan(3);
   const parcial = await paradas.evaluateAll((l) => l.map((p) => p.classList.contains('acesa')));
-  expect(parcial.at(-1)).toBe(false); // a Frobraz ainda não
+  expect(parcial.at(-1)).toBe(false); // o AfroBraz ainda não
   expect(parcial.indexOf(false)).toBe(parcial.lastIndexOf(true) + 1); // acende em ordem, sem pular
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
   await expect(paradas.last()).toHaveClass(/acesa/);

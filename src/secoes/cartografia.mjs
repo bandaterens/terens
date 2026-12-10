@@ -39,7 +39,7 @@ export function etapasDoPercurso(lugares, cidades) {
 // Cada parada: [x, y, lado do nome, quebra?]. Lado: e (esquerda), d (direita), c (acima), b (abaixo).
 // Brazópolis é um laço em volta do nome da cidade: começa no Sideral, dá a volta e sai para o norte
 // (Santa Rita); a estrada desce a leste (Itajubá), corta para sudoeste (São Bento), sobe a noroeste
-// (Paraisópolis) e volta a Brazópolis, fechando o laço na Frobraz, ao lado do ponto de partida.
+// (Paraisópolis) e volta a Brazópolis, fechando o laço no AfroBraz, ao lado do ponto de partida.
 const LARGO = {
   largura: 1000, corpoCidade: 44, corpoUf: 12,
   altura: 940,
@@ -52,7 +52,6 @@ const LARGO = {
     brothers: [632, 680, 'd'],
     colibri: [684, 600, 'd'],
     carnabraz: [692, 530, 'd'],
-    afrobraz: [692, 450, 'd'],
     'romeu-julieta': [688, 372, 'd', true],
     'food-fest': [650, 300, 'd'],
     'musica-na-praca': [560, 258, 'c', true],
@@ -66,7 +65,7 @@ const LARGO = {
     'bloco-na-barra': [365, 845, 'b', true],
     'reveillon-sao-bento': [250, 870, 'b', true],
     'loja-do-alemao': [150, 650, 'e'],
-    frobraz: [390, 392, 'c'],
+    afrobraz: [390, 392, 'c'],
   },
   // Nome de cada cidade: [x, y da linha de base, alinhamento]. O retorno não repete o nome.
   cidades: {
@@ -82,7 +81,7 @@ const LARGO = {
     'picoos>espaco-goma': [[380, 136], [610, 150], [790, 205], [828, 262]],
     'vizz>bar-do-tiao': [[860, 560], [855, 690], [790, 790], [600, 828]],
     'reveillon-sao-bento>loja-do-alemao': [[192, 822], [156, 730]],
-    'loja-do-alemao>frobraz': [[150, 560], [215, 455], [300, 405]],
+    'loja-do-alemao>afrobraz': [[150, 560], [215, 455], [300, 405]],
   },
   norte: [955, 70],
 };

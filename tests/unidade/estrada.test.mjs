@@ -7,8 +7,8 @@ import { GEO, etapasDoPercurso, cartografia, quebrar } from '../../src/secoes/ca
 
 const lugares = JSON.parse(fs.readFileSync(new URL('../../conteudo/lugares.json', import.meta.url), 'utf8'));
 
-test('dados: 22 registros aprovados, cada um numa das cinco cidades; Tarta e Revelando fora', () => {
-  assert.equal(lugares.lista.length, 22);
+test('dados: 21 registros aprovados, cada um numa das cinco cidades; Tarta e Revelando fora', () => {
+  assert.equal(lugares.lista.length, 21);
   assert.equal(lugares.cidades.length, 5);
   const cidades = new Set(lugares.cidades.map((c) => c.id));
   for (const l of lugares.lista) {
@@ -17,27 +17,30 @@ test('dados: 22 registros aprovados, cada um numa das cinco cidades; Tarta e Rev
   }
   assert.ok(!lugares.lista.some((l) => /tarta|revelando/i.test(`${l.id} ${l.nome}`)));
   assert.equal(lugares.lista[0].id, 'sideral');
-  assert.equal(lugares.lista.at(-1).id, 'frobraz');
+  assert.equal(lugares.lista.at(-1).id, 'afrobraz');
+  // AfroBraz é um único evento (correção de 10/12/2026): aparece uma vez só, no fim; "Frobraz" não existe.
+  assert.deepEqual(lugares.lista.filter((l) => /afro\s*braz/i.test(l.nome)).map((l) => l.nome), ['AfroBraz']);
+  assert.ok(!lugares.lista.some((l) => /^frobraz$/i.test(l.nome) || l.id === 'frobraz'));
   for (const c of lugares.cidades) assert.ok(GEO[c.id], `referência geográfica de ${c.id}`);
 });
 
 test('agrupamento: seis etapas (cinco cidades e o retorno a Brazópolis), paradas na ordem', () => {
   const etapas = etapasDoPercurso(lugares.lista, lugares.cidades);
   assert.deepEqual(etapas.map((e) => [e.cidade.id, e.paradas.length, e.retorno]), [
-    ['brazopolis', 13, false], ['santa-rita', 1, false], ['itajuba', 3, false],
+    ['brazopolis', 12, false], ['santa-rita', 1, false], ['itajuba', 3, false],
     ['sao-bento', 3, false], ['paraisopolis', 1, false], ['brazopolis', 1, true],
   ]);
   // Sem a cidade aprovada, as paradas dela saem junto.
   const semItajuba = etapasDoPercurso(lugares.lista, lugares.cidades.filter((c) => c.id !== 'itajuba'));
-  assert.equal(semItajuba.flatMap((e) => e.paradas).length, 19);
+  assert.equal(semItajuba.flatMap((e) => e.paradas).length, 18);
 });
 
-test('composição: os três desenhos cobrem todas as paradas; a luz vai do Sideral (0) à Frobraz (1)', () => {
+test('composição: os três desenhos cobrem todas as paradas; a luz vai do Sideral (0) ao AfroBraz (1)', () => {
   const m = cartografia(etapasDoPercurso(lugares.lista, lugares.cidades), { retorno: 'Retorno a' });
   for (const tipo of ['largo', 'estreito']) {
     const svg = String(m[tipo]);
     const ls = [...svg.matchAll(/class="mapa__parada[^"]*" data-l="([\d.]+)" data-t="[\d.]+" data-id="([^"]+)"/g)];
-    assert.equal(ls.length, 22, tipo);
+    assert.equal(ls.length, 21, tipo);
     assert.deepEqual(ls.map((x) => x[2]), lugares.lista.map((l) => l.id), tipo);
     const l = ls.map((x) => Number(x[1]));
     assert.equal(l[0], 0);
@@ -54,7 +57,7 @@ test('direções: no mapa do computador, cada cidade fica para o lado em que rea
   const svg = String(cartografia(etapasDoPercurso(lugares.lista, lugares.cidades)).largo);
   const pos = Object.fromEntries([...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"[^>]*\/><text[^>]*>(?:<tspan[^>]*>[^<]*<\/tspan>)+<\/text><\/g>/g)].map((x, i) => [lugares.lista[i].id, [Number(x[1]), Number(x[2])]]));
   const centro = (cid) => {
-    const ps = lugares.lista.filter((l) => l.cidade === cid && l.id !== 'frobraz').map((l) => pos[l.id]);
+    const ps = lugares.lista.filter((l) => l.cidade === cid && l !== lugares.lista.at(-1)).map((l) => pos[l.id]);
     return [ps.reduce((s, p) => s + p[0], 0) / ps.length, ps.reduce((s, p) => s + p[1], 0) / ps.length];
   };
   const rumo = ([dx, dy]) => ((Math.atan2(dx, dy) * 180) / Math.PI + 360) % 360; // 0 = norte, 90 = leste

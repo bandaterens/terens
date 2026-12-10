@@ -2,7 +2,7 @@
   "revisao": {
     "aprovado_por": "Wallancy Raniery",
     "em": "2026-12-10",
-    "nota": "Percurso da Estrada de Shows aprovado por Wallancy Raniery em 10/12/2026: cinco cidades e 22 registros, do Sideral à Frobraz."
+    "nota": "Percurso da Estrada de Shows aprovado por Wallancy Raniery em 10/12/2026: cinco cidades e 21 registros, do Sideral ao AfroBraz (correção do mesmo dia: AfroBraz, antes Frobraz, sem a duplicata no primeiro agrupamento)."
   },
   "titulo": {
     "status": "aprovado",
@@ -105,14 +105,6 @@
       "cidade": "brazopolis"
     },
     {
-      "id": "afrobraz",
-      "status": "aprovado",
-      "fonte": "[IG] post da Prefeitura · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
-      "nome": "Afrobraz",
-      "cidade": "brazopolis",
-      "nota": "Nome como está no percurso aprovado (antes: Afro Braz)."
-    },
-    {
       "id": "romeu-julieta",
       "status": "aprovado",
       "fonte": "[FB] · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
@@ -208,11 +200,12 @@
       "cidade": "paraisopolis"
     },
     {
-      "id": "frobraz",
+      "id": "afrobraz",
       "status": "aprovado",
-      "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
-      "nome": "Frobraz",
-      "cidade": "brazopolis"
+      "fonte": "[IG] post da Prefeitura · percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
+      "nome": "AfroBraz",
+      "cidade": "brazopolis",
+      "nota": "Nome e posição corrigidos por Wallancy Raniery em 10/12/2026: AfroBraz é um único evento e encerra a jornada (antes: Frobraz no retorno e Afrobraz duplicado no primeiro agrupamento de Brazópolis)."
     }
   ],
   "nav": {

@@ -32,10 +32,10 @@ for (const modo of ['previa', 'rascunho']) {
     assert.ok(!/autoplay/.test(h), 'sem reprodução automática');
     const lugares = [...h.matchAll(/<li class="percurso__parada" data-id="[^"]+">([^<]+)/g)].map((m) => m[1]);
     assert.equal(lugares[0], 'Sideral', 'Sideral em primeiro lugar');
-    assert.equal(lugares.at(-1), 'Frobraz', 'Frobraz por último');
+    assert.equal(lugares.at(-1), 'AfroBraz', 'AfroBraz por último');
     if (modo === 'previa') assert.ok(!/class="pendente"|faixa-rascunho|facebook\.com/.test(h), 'prévia sem marcas de pendência nem itens "fora"');
-    // Percurso aprovado por Wallancy Raniery em 10/12/2026: 22 registros.
-    assert.equal(lugares.length, 22);
+    // Percurso aprovado por Wallancy Raniery em 10/12/2026: 21 registros (AfroBraz uma vez só, no fim).
+    assert.equal(lugares.length, 21);
     for (const n of ['Espaço Goma', 'Jybaa', 'Bar do Tião', 'Bloco na Barra', 'Picoos Bar']) assert.ok(lugares.includes(n), n);
   });
 }
