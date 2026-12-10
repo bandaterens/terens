@@ -1,0 +1,8 @@
+@layer componentes {
+  /* Lugares onde a Teréns já tocou: composição tipográfica, sem cartões nem tabela. */
+  .shows h2 { margin-block-end: var(--espaco-3); max-width: 16ch; }
+  .palcos { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 0; font-size: clamp(1.25rem, .95rem + 1.4vw, 2.25rem); font-weight: 500; line-height: 1.45; letter-spacing: -.012em; }
+  .palcos__lugar { display: inline-flex; align-items: baseline; }
+  .palcos__lugar:not(:last-child)::after { content: ""; display: inline-block; width: .28em; height: .28em; margin-inline: .65em; border-radius: 50%; background: var(--amarelo); transform: translateY(-.2em); }
+  .palcos__lugar:first-child { color: var(--amarelo); }
+}

@@ -1,0 +1,133 @@
+{
+  "revisao": {
+    "aprovado_por": null,
+    "em": null,
+    "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui."
+  },
+  "titulo": {
+    "status": "aprovado",
+    "fonte": "estrutura do site",
+    "texto": "Por onde a Teréns já passou"
+  },
+  "lista": [
+    {
+      "id": "sideral",
+      "status": "aprovado",
+      "fonte": "[FB] · primeiro show da banda [Wallancy]",
+      "nome": "Sideral Café"
+    },
+    {
+      "id": "central-bar",
+      "status": "aprovado",
+      "fonte": "[IG]",
+      "nome": "Central Bar"
+    },
+    {
+      "id": "seu-bento",
+      "status": "aprovado",
+      "fonte": "[IG]",
+      "nome": "Cervejaria Seu Bento"
+    },
+    {
+      "id": "dito-cavichi",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "nome": "Bar do Dito Cavichi"
+    },
+    {
+      "id": "brothers",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "nome": "Brother’s Adega"
+    },
+    {
+      "id": "colibri",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "nome": "Sítio Colibri"
+    },
+    {
+      "id": "revelando",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "nome": "Festival Revelando São Bento"
+    },
+    {
+      "id": "carnabraz",
+      "status": "aprovado",
+      "fonte": "[IG] [FB]",
+      "nome": "Carnabraz"
+    },
+    {
+      "id": "afro-braz",
+      "status": "aprovado",
+      "fonte": "[IG] post da Prefeitura",
+      "nome": "Afro Braz"
+    },
+    {
+      "id": "romeu-julieta",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "nome": "Festival Romeu e Julieta"
+    },
+    {
+      "id": "food-fest",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "nome": "Food Fest de Brazópolis"
+    },
+    {
+      "id": "musica-na-praca",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "nome": "Música na Praça"
+    },
+    {
+      "id": "praca-matriz",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "nome": "Praça da Matriz"
+    },
+    {
+      "id": "lar-crianca",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "nome": "Lar da Criança Monsenhor Noronha"
+    },
+    {
+      "id": "espaco-goma",
+      "status": "pendente",
+      "fonte": "pendência 11 (banda ou dupla?)",
+      "nome": "Espaço Goma"
+    },
+    {
+      "id": "jybaa",
+      "status": "pendente",
+      "fonte": "pendência 11 (banda ou dupla?)",
+      "nome": "Jybaa"
+    },
+    {
+      "id": "bar-do-tiao",
+      "status": "pendente",
+      "fonte": "pendência 11 (banda ou dupla?)",
+      "nome": "Bar do Tião"
+    },
+    {
+      "id": "bloco-da-barra",
+      "status": "pendente",
+      "fonte": "pendência 11 (banda ou dupla?)",
+      "nome": "Bloco da Barra"
+    },
+    {
+      "id": "picoos",
+      "status": "pendente",
+      "fonte": "pendência 11 (banda ou dupla?)",
+      "nome": "Picoos Bar"
+    }
+  ],
+  "nav": {
+    "status": "aprovado",
+    "fonte": "estrutura do site",
+    "texto": "Shows"
+  }
+}

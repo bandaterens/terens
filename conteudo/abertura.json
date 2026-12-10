@@ -1,0 +1,6 @@
+{
+  "revisao": { "aprovado_por": null, "em": null, "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui." },
+  "chamada": { "status": "aprovado", "fonte": "bio do Instagram [IG]", "texto": "Do maracatu ao pop nacional, do samba à nova MPB." },
+  "apoio": { "status": "aprovado", "fonte": "cidade, região e início confirmados", "texto": "Banda de Brazópolis, no Sul de Minas, desde 2018." },
+  "imagem": { "id": "abertura-foto", "status": "aprovado", "fonte": "foto 07 (show na praça)", "midia": "abertura-larga", "midia_celular": "abertura-alta", "alt": "A Teréns tocando num palco de praça, com feixes de luz amarela e o público à frente" }
+}

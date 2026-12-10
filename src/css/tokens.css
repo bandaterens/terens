@@ -1,0 +1,59 @@
+/* Tokens de identidade. Cores aprovadas na T02:
+   principal   amarelo #FDEC00 · grafite #353938 (logo de disco grafite)
+   alternativa amarelo #FFEC4B · grafite #363634 (logo de disco amarelo)
+   Contrastes conferidos em tests/unidade/tokens.test.mjs. */
+@layer tokens {
+  :root {
+    --amarelo: #FDEC00;
+    --grafite: #353938;
+
+    /* Derivados neutros do grafite (luz e sombra, sem matiz novo) */
+    --grafite-profundo: #232625;
+    --grafite-noite: #1A1C1B;
+    --grafite-claro: #4A4F4D;
+    --papel: #F4F1E8;          /* branco quente, para texto sobre grafite e superfícies claras */
+    --papel-suave: #C9C6BB;    /* texto secundário sobre grafite */
+    --ambar: #F2A93B;          /* luz de palco: só em brilhos e gradientes, nunca em texto */
+
+    /* Papéis */
+    --fundo: var(--grafite-noite);
+    --superficie: var(--grafite);
+    --texto: var(--papel);
+    --texto-suave: var(--papel-suave);
+    --destaque: var(--amarelo);
+    --texto-sobre-destaque: var(--grafite);
+    --foco: var(--amarelo);
+    --linha: color-mix(in srgb, var(--papel) 18%, transparent);
+
+    /* Tipografia (display definitiva fica para a T03) */
+    --fonte-texto: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --fonte-titulo: var(--fonte-texto);
+    --tamanho-base: 1.0625rem;
+    --escala-1: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+    --escala-2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+    --escala-3: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem);
+    --escala-chamada: clamp(2rem, 1.2rem + 3.6vw, 4.25rem);
+    --rotulo-tamanho: .8125rem;
+    --rotulo-espaco: .14em;
+
+    /* Espaço e forma */
+    --espaco-1: .5rem; --espaco-2: 1rem; --espaco-3: 1.5rem; --espaco-4: 2.5rem; --espaco-5: clamp(3rem, 2rem + 5vw, 6rem);
+    --largura-miolo: 80rem;
+    --largura-larga: 88rem;
+    --raio: .25rem;            /* T03: cantos discretos, sem arredondar tudo */
+    --raio-grande: .375rem;
+    --cartao: min(66vw, 21rem);
+
+    /* Materialidade */
+    --grao: url("../estaticos/grao.svg");
+    --grao-opacidade: .22;
+    --luz-palco: none;         /* T03: a luz vem das fotografias, não de brilho em CSS */
+    --sombra: 0 1.5rem 3rem -1rem rgb(0 0 0 / .55);
+    --duracao: .3s;
+  }
+
+  :root[data-paleta="alternativa"] {
+    --amarelo: #FFEC4B;
+    --grafite: #363634;
+  }
+}

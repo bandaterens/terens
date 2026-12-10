@@ -1,0 +1,8 @@
+{
+  "descricao": "Pastas de origem dos originais, relativas à raiz do repositório. Os originais ficam FORA do repositório. Sobrescreva com --origem chave=caminho ou com a variável TERENS_ORIGEM_<CHAVE>.",
+  "pastas": {
+    "midia-original": "../referencias/extraido/midia-original/Para Site Terens",
+    "referencias": "../referencias",
+    "marca": "src/marca"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "terens-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site estático da Banda Teréns: gerador em Node.js sem dependências de produção.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "previa": "node scripts/construir.mjs --modo previa",
+    "rascunho": "node scripts/construir.mjs --modo rascunho",
+    "publicacao": "node scripts/construir.mjs --modo publicacao",
+    "servir": "node scripts/servir.mjs --modo previa",
+    "verificar": "node scripts/verificar.mjs --modo previa",
+    "test": "node --test \"tests/unidade/**/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "midia": "node scripts/midia.mjs",
+    "capturas": "node scripts/capturas.mjs",
+    "test:midia": "node scripts/midia.mjs --testes",
+    "verificar:tudo": "node scripts/construir.mjs --modo previa && node scripts/verificar.mjs --modo previa && node scripts/construir.mjs --modo rascunho && node scripts/verificar.mjs --modo rascunho",
+    "estudos": "node scripts/capturas-estudos.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "axe-core": "4.14.1"
+  }
+}

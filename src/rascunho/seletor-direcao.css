@@ -1,0 +1,12 @@
+/* SÓ NO RASCUNHO: painel do seletor de direção. */
+.seletor-direcao {
+  position: fixed; inset-inline-end: .75rem; inset-block-end: .75rem; z-index: 300;
+  max-width: calc(100vw - 1.5rem);
+  padding: .5rem .75rem; border: 2px solid #B3261E; border-radius: .5rem;
+  background: #111; color: #fff; font: 500 .875rem/1.3 Archivo, system-ui, sans-serif;
+}
+.seletor-direcao fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: center; }
+.seletor-direcao legend { float: left; margin-inline-end: .5rem; font-weight: 700; color: #ff8a80; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+.seletor-direcao label { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; cursor: pointer; }
+.seletor-direcao input { accent-color: #FDEC00; width: 1.1rem; height: 1.1rem; }
+.seletor-direcao :focus-visible { outline: 3px solid #FDEC00; outline-offset: 2px; }

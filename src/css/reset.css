@@ -1,0 +1,11 @@
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  [hidden] { display: none !important; }
+  img, picture, svg, video, iframe { display: block; max-width: 100%; }
+  img { height: auto; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  ol[class], ul[class] { list-style: none; padding: 0; }
+  p, h1, h2, h3, li { overflow-wrap: break-word; }
+}

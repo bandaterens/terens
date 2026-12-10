@@ -1,0 +1,6 @@
+@layer componentes {
+  .rodape { position: relative; isolation: isolate; display: grid; gap: var(--espaco-2); padding: var(--espaco-4) var(--espaco-2); background-color: var(--grafite-noite); color: var(--texto-suave); font-size: .9375rem; border-block-start: 1px solid var(--linha); }
+  .rodape ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .rodape a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--papel); font-weight: 600; }
+  @media (min-width: 40rem) { .rodape { padding-inline: var(--espaco-4); } }
+}

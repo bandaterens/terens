@@ -1,0 +1,16 @@
+@layer layout {
+  .secao { position: relative; padding: var(--espaco-5) var(--espaco-2); isolation: isolate; }
+  .secao__miolo { max-width: var(--largura-miolo); margin-inline: auto; }
+  @media (min-width: 40rem) { .secao { padding-inline: var(--espaco-4); } }
+
+  /* Ritmo de superfícies em camadas de grafite; amarelo só em acentos (sem faixas de amarelo liso). */
+  .secao { background-color: var(--fundo); }
+  .secao--verbete { background-color: var(--superficie); }
+}
+
+@layer layout {
+  /* Blocos mais estreitos que o miolo ficam alinhados à mesma margem esquerda das outras seções. */
+  .secao__miolo.contato, .secao__miolo.verbete { margin-inline: max(0px, calc((100% - var(--largura-miolo)) / 2)) auto; }
+  .galeria__cabeca { max-width: calc(var(--largura-miolo) + 2rem); }
+  @media (min-width: 40rem) { .galeria__cabeca { max-width: calc(var(--largura-miolo) + 5rem); } }
+}

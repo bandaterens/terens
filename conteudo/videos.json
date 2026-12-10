@@ -1,0 +1,79 @@
+{
+  "revisao": {
+    "aprovado_por": null,
+    "em": null,
+    "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui."
+  },
+  "titulo": {
+    "status": "aprovado",
+    "fonte": "[YT]",
+    "texto": "Ouvir"
+  },
+  "destaque": {
+    "status": "aprovado",
+    "fonte": "descrição do clipe no YouTube [YT]",
+    "texto": "“Aqui (um milhão de janelas)” é a primeira música autoral da Teréns e o primeiro clipe da banda, lançado em dezembro de 2023 com recursos da Lei Paulo Gustavo. Gravado e mixado no Abreu Road Studio, em Pedralva (MG), com vídeo e direção de Gabriel Felix."
+  },
+  "lista": [
+    {
+      "id": "cRzBcLBtPjI",
+      "status": "aprovado",
+      "fonte": "[YT]",
+      "titulo": "Aqui (um milhão de janelas)",
+      "artista": "Teréns",
+      "tipo": "autoral"
+    },
+    {
+      "id": "uw3ZjN9rqV0",
+      "status": "aprovado",
+      "fonte": "[YT]",
+      "titulo": "Calmô",
+      "artista": "Liniker",
+      "tipo": "releitura"
+    },
+    {
+      "id": "Npuv47Q_D_0",
+      "status": "aprovado",
+      "fonte": "[YT]",
+      "titulo": "Minas Gerais",
+      "artista": "O Terno",
+      "tipo": "releitura"
+    },
+    {
+      "id": "lBPyr7HWQGY",
+      "status": "aprovado",
+      "fonte": "[YT]",
+      "titulo": "Consummatum Est",
+      "artista": "Chico Jr e a Quadrilha",
+      "tipo": "releitura"
+    },
+    {
+      "id": "-ND0K8izaMg",
+      "status": "aprovado",
+      "fonte": "[YT]",
+      "titulo": "Amanheceu",
+      "artista": "Grupo Sol",
+      "tipo": "releitura"
+    },
+    {
+      "id": "YECF5YJQL-s",
+      "status": "aprovado",
+      "fonte": "[YT]",
+      "titulo": "Canto do Menino",
+      "artista": "Grupo Sol",
+      "tipo": "releitura"
+    }
+  ],
+  "capa": {
+    "id": "capa-ouvir",
+    "status": "aprovado",
+    "fonte": "foto 06 (voz e violão sob luz vermelha), decorativa",
+    "midia": "g-voz-violao-vermelho",
+    "alt": "Cantor tocando violão sob luz vermelha e azul"
+  },
+  "privacidade": {
+    "status": "aprovado",
+    "fonte": "T04 final: informação de privacidade discreta",
+    "texto": "O YouTube só é acessado quando um vídeo é tocado."
+  }
+}

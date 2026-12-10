@@ -1,0 +1,265 @@
+{
+  "descricao": "Receitas de derivados. Cada derivado aponta para um id de midia/acervo.csv. Larguras maiores que o original não são ampliadas.",
+  "derivados": [
+    {
+      "id": "abertura-larga",
+      "origem": "f07",
+      "recorte": {
+        "y": 0.29,
+        "proporcao": [
+          3,
+          2
+        ]
+      },
+      "larguras": [
+        1200,
+        2000
+      ],
+      "qualidade": 74,
+      "uso": "abertura, telas a partir de 700 px"
+    },
+    {
+      "id": "abertura-alta",
+      "origem": "f07",
+      "recorte": {
+        "y": 0.12,
+        "ate_fim": true
+      },
+      "larguras": [
+        900
+      ],
+      "qualidade": 74,
+      "uso": "abertura, celular"
+    },
+    {
+      "id": "banda-seu-bento-2026",
+      "origem": "seu-bento-2026",
+      "larguras": [
+        720,
+        1440
+      ],
+      "qualidade": 82,
+      "uso": "seção A banda; sem recorte nem ajuste de cor (preserva composição e cores)"
+    },
+    {
+      "id": "g-voz-violao",
+      "origem": "f05",
+      "larguras": [
+        640,
+        1200
+      ],
+      "qualidade": 76,
+      "uso": "galeria (retrato 9:16: ampliada limitada a 1200 px de largura pelo orçamento de peso)"
+    },
+    {
+      "id": "g-casamento-pb",
+      "origem": "f33",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-festa-bandeirinhas",
+      "origem": "f11",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-voz-pb",
+      "origem": "f38",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-percussao-palco",
+      "origem": "f01",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-percussao-casamento",
+      "origem": "f25",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-baixo-palco",
+      "origem": "f02",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-voz-violao-casamento",
+      "origem": "f37",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-festa-pb",
+      "origem": "f12",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-bateria",
+      "origem": "f36",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-violao-palco",
+      "origem": "f03",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-guitarra-voz",
+      "origem": "f27",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-percussao-baixo",
+      "origem": "f34",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-guitarra-palco",
+      "origem": "f04",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-violao-sorriso",
+      "origem": "f28",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-festa-noite",
+      "origem": "f13",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-baixo-casamento",
+      "origem": "f24",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-voz-violao-vermelho",
+      "origem": "f06",
+      "larguras": [
+        640,
+        1200
+      ],
+      "qualidade": 76,
+      "uso": "galeria (retrato 9:16: ampliada limitada a 1200 px de largura pelo orçamento de peso)"
+    },
+    {
+      "id": "g-duo-casamento",
+      "origem": "f32",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-guitarra-casamento",
+      "origem": "f40",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-violao-pandeirola",
+      "origem": "f26",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    },
+    {
+      "id": "g-baixo-angulo",
+      "origem": "f41",
+      "larguras": [
+        640,
+        1600
+      ],
+      "qualidade": 76,
+      "uso": "galeria"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+@layer componentes {
+  .ouvir { display: grid; gap: var(--espaco-3); }
+  .ouvir h2 { margin: 0; }
+  .ouvir__lado { display: grid; gap: var(--espaco-2); align-content: start; }
+  .ouvir__texto { color: var(--texto-suave); font-size: .9375rem; }
+  .player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--raio-grande); overflow: hidden; background: var(--grafite-noite); border: 1px solid var(--linha); isolation: isolate; }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
+  .player__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; }
+  /* Escurecimento só para leitura do título sobre a foto. */
+  .player--com-foto::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(10 11 11 / .1) 30%, rgb(10 11 11 / .85) 100%); }
+  .player__capa { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: var(--espaco-2); padding: clamp(1rem, .5rem + 2vw, 2rem); text-decoration: none; }
+  .player__icone { flex: none; display: grid; place-items: center; width: clamp(3.5rem, 2.5rem + 3vw, 5rem); aspect-ratio: 1; border-radius: 50%; background: var(--amarelo); transition: transform var(--duracao); }
+  .player__icone svg { width: 38%; fill: var(--grafite); margin-inline-start: 8%; }
+  .player__capa:hover .player__icone { transform: scale(1.06); }
+  .player__titulo { display: block; font-size: clamp(1.35rem, 1rem + 1.6vw, 2.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+  .player__artista { color: var(--texto-suave); }
+  .faixas { display: grid; border-block-start: 1px solid var(--linha); }
+  .faixa { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; min-height: 3rem; padding: .7rem .25rem; border-block-end: 1px solid var(--linha); text-decoration: none; }
+  .faixa:hover, .faixa[aria-current="true"] { background: color-mix(in srgb, var(--amarelo) 9%, transparent); }
+  .faixa[aria-current="true"] .faixa__titulo { color: var(--amarelo); }
+  .faixa__titulo { font-weight: 700; }
+  .faixa__artista { color: var(--texto-suave); }
+  .ouvir__aviso { font-size: .8125rem; color: var(--texto-suave); }
+  @media (min-width: 60rem) { .ouvir { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; column-gap: var(--espaco-4); } .ouvir h2 { grid-column: 1 / -1; } }
+}

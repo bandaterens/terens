@@ -1,0 +1,41 @@
+# ── Terens: o que NUNCA entra no Git ─────────────────────────────
+# Saídas de compilação (geradas por scripts/construir.mjs)
+/saida/
+
+# Derivados de mídia gerados localmente. Só serão versionados depois que
+# as fotos tiverem crédito e autorização registrados (ver docs/MIDIA.md).
+/midia/gerado/
+
+# Originais, pacotes e materiais privados (ficam em ../referencias, fora do repositório)
+*.zip
+/originais/
+/referencias/
+/relatorios/
+INVENTARIO*.md
+*.local.json
+*.local.md
+*.local.csv
+# Histórico e materiais internos da banda (não vão para o site nem para o Git).
+/conteudo/interno/
+
+# Ambientes e caches
+/.venv/
+__pycache__/
+*.pyc
+/node_modules/
+/.cache/
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Sistema e editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Segredos
+.env
+.env.*

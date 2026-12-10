@@ -1,0 +1,168 @@
+{
+ "revisao": {
+  "aprovado_por": null,
+  "em": null,
+  "nota": "Classificação inicial do Claude Code (T02). Legendas e textos alternativos vêm do protótipo v1. Cada foto só aparece quando a mídia tiver crédito e autorização no acervo."
+ },
+ "titulo": {
+  "status": "aprovado",
+  "fonte": "conceito do clipe autoral [YT]; hipótese criativa preservada (T01)",
+  "texto": "Um milhão de janelas"
+ },
+ "fotos": [
+  {
+   "id": "voz-violao",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-voz-violao",
+   "alt": "Vocalista com violão, sorrindo sob luz vermelha"
+  },
+  {
+   "id": "casamento-pb",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-casamento-pb",
+   "alt": "Foto em preto e branco da banda tocando em um casamento"
+  },
+  {
+   "id": "festa-bandeirinhas",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-festa-bandeirinhas",
+   "alt": "Público reunido sob bandeirinhas e luzes enquanto a banda toca"
+  },
+  {
+   "id": "voz-pb",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-voz-pb",
+   "alt": "Retrato em preto e branco do vocalista cantando com violão"
+  },
+  {
+   "id": "percussao-palco",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-percussao-palco",
+   "alt": "Percussionista cantando no palco sob luz azul"
+  },
+  {
+   "id": "percussao-casamento",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-percussao-casamento",
+   "alt": "Percussionista de óculos escuros tocando timbales"
+  },
+  {
+   "id": "baixo-palco",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-baixo-palco",
+   "alt": "Baixista tocando no palco iluminado"
+  },
+  {
+   "id": "voz-violao-casamento",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-voz-violao-casamento",
+   "alt": "Vocalista cantando de olhos fechados, com violão, entre o guitarrista e a parede vazada"
+  },
+  {
+   "id": "festa-pb",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-festa-pb",
+   "alt": "Foto em preto e branco da banda tocando para o público sob bandeirinhas"
+  },
+  {
+   "id": "bateria",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-bateria",
+   "alt": "Baterista de boné e óculos escuros tocando"
+  },
+  {
+   "id": "violao-palco",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-violao-palco",
+   "alt": "Vocalista com violão no palco cheio de fumaça e luz"
+  },
+  {
+   "id": "guitarra-voz",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-guitarra-voz",
+   "alt": "Guitarrista cantando ao microfone"
+  },
+  {
+   "id": "percussao-baixo",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-percussao-baixo",
+   "alt": "Percussionista com pandeirola e baixista lado a lado"
+  },
+  {
+   "id": "guitarra-palco",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-guitarra-palco",
+   "alt": "Guitarrista de camiseta vermelha no palco"
+  },
+  {
+   "id": "violao-sorriso",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-violao-sorriso",
+   "alt": "Vocalista rindo enquanto toca violão"
+  },
+  {
+   "id": "festa-noite",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-festa-noite",
+   "alt": "A banda tocando à noite para o público de perto"
+  },
+  {
+   "id": "baixo-casamento",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-baixo-casamento",
+   "alt": "Baixista sorrindo com o baixo branco"
+  },
+  {
+   "id": "voz-violao-vermelho",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-voz-violao-vermelho",
+   "alt": "Vocalista com violão, de olhos fechados, sob luz vermelha"
+  },
+  {
+   "id": "duo-casamento",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-duo-casamento",
+   "alt": "Guitarrista e vocalista com violão tocando juntos"
+  },
+  {
+   "id": "guitarra-casamento",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-guitarra-casamento",
+   "alt": "Guitarrista tocando ao lado da mesa de doces"
+  },
+  {
+   "id": "violao-pandeirola",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-violao-pandeirola",
+   "alt": "Violão e pandeirola na frente da bateria"
+  },
+  {
+   "id": "baixo-angulo",
+   "status": "aprovado",
+   "fonte": "protótipo v1 (legenda e alt revisados na T01)",
+   "midia": "g-baixo-angulo",
+   "alt": "Baixista visto de cima, em ângulo inclinado"
+  }
+ ]
+}

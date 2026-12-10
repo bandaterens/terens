@@ -1,0 +1,35 @@
+@layer base {
+  html { color-scheme: dark; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--fundo);
+    color: var(--texto);
+    font: 400 var(--tamanho-base)/1.6 var(--fonte-texto);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  /* Granulação: camada sutil atrás do conteúdo de cada faixa, nunca sobre o logotipo (T03 §4). */
+  .abertura::before, .secao::before, .rodape::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: var(--grao) 0 0 / 220px; opacity: var(--grao-opacidade); mix-blend-mode: soft-light;
+  }
+
+  h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { font-size: var(--escala-3); margin-block-end: var(--espaco-3); }
+  h3 { font-size: var(--escala-1); margin-block: var(--espaco-4) var(--espaco-2); }
+  p + p { margin-block-start: var(--espaco-2); }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08em; }
+  a:hover { text-decoration-thickness: .14em; }
+
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 2px; }
+  main:focus { outline: none; }
+
+  @media (prefers-contrast: more) {
+    :root { --grao-opacidade: 0; --texto-suave: var(--papel); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+  }
+}

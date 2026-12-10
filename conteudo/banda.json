@@ -1,0 +1,61 @@
+{
+  "revisao": {
+    "aprovado_por": null,
+    "em": null,
+    "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui."
+  },
+  "titulo": {
+    "status": "aprovado",
+    "fonte": "estrutura do site",
+    "texto": "A banda"
+  },
+  "foto": {
+    "id": "foto-banda",
+    "status": "aprovado",
+    "fonte": "T02 §2: substitui a foto de grupo anterior (f15)",
+    "midia": "banda-seu-bento-2026",
+    "alt": "Os cinco integrantes da Teréns lado a lado, sorrindo, no gramado em frente à Cervejaria Seu Bento, no fim da tarde"
+  },
+  "integrantes": [
+    {
+      "id": "wallancy",
+      "status": "aprovado",
+      "fonte": "[Wallancy] [IG]",
+      "nome": "Wallancy Raniery",
+      "funcao": "voz e violão",
+      "instagram": "wallancy_raniery"
+    },
+    {
+      "id": "gabriel",
+      "status": "aprovado",
+      "fonte": "[Wallancy] [IG]",
+      "nome": "Gabriel de Oliveira",
+      "funcao": "voz e percussão",
+      "instagram": "ogabrieldeoliveira"
+    },
+    {
+      "id": "ramiro",
+      "status": "aprovado",
+      "fonte": "[Wallancy] [IG]",
+      "nome": "Ramiro Valim",
+      "funcao": "voz e guitarra",
+      "instagram": "ramirovalim"
+    },
+    {
+      "id": "bruno",
+      "status": "aprovado",
+      "fonte": "[Wallancy] [IG] · T04: identificação somente como baixista (decisão do Wallancy)",
+      "nome": "Bruno Kikuchi",
+      "funcao": "baixista",
+      "instagram": "brunokikuchi"
+    },
+    {
+      "id": "fabio",
+      "status": "aprovado",
+      "fonte": "[Wallancy] [IG]",
+      "nome": "Fabio Castro",
+      "funcao": "bateria",
+      "instagram": "fabiocastrooff"
+    }
+  ]
+}

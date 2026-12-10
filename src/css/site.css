@@ -1,0 +1,22 @@
+/* Teréns: folha principal. O gerador junta os @import num único arquivo (saida/<modo>/css/site.css).
+   Ordem das camadas: o que vem depois vence, independentemente da especificidade.
+   A camada "direcao" vem dos arquivos css/direcao-<id>.css (um por estudo visual, T03). */
+@layer reset, tokens, base, layout, componentes, direcao, utilitarios;
+
+@import url("reset.css");
+@import url("tokens.css");
+@import url("fontes.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("componentes/cabecalho.css");
+@import url("componentes/botao.css");
+@import url("componentes/abertura.css");
+@import url("componentes/verbete.css");
+@import url("componentes/ouvir.css");
+@import url("componentes/galeria.css");
+@import url("componentes/banda.css");
+@import url("componentes/shows.css");
+@import url("componentes/contato.css");
+@import url("componentes/rodape.css");
+@import url("componentes/rascunho.css");
+@import url("utilitarios.css");

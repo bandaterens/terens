@@ -1,0 +1,40 @@
+@layer componentes {
+  .cabecalho {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-1) var(--espaco-2);
+    padding: .5rem var(--espaco-2);
+    background: color-mix(in srgb, var(--grafite-noite) 92%, transparent);
+    border-block-end: 1px solid var(--linha);
+  }
+  .cabecalho__marca { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-weight: 700; margin-inline-end: auto; }
+  .cabecalho__logo { width: 2.75rem; height: 2.75rem; }
+  /* Chamada para contratar sempre visível, também no celular. */
+  .cabecalho__cta {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .9rem;
+    background: var(--amarelo); color: var(--grafite); font-weight: 700; text-decoration: none;
+    border-radius: var(--raio); font-size: .9375rem;
+  }
+  .cabecalho__menu {
+    min-height: 2.75rem; padding-inline: .9rem; border: 1px solid var(--linha); border-radius: var(--raio);
+    background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  /* Sem JS, os links quebram linha (corrige o corte do v1). Com JS, em telas estreitas, viram painel. */
+  .navegacao { flex-basis: 100%; }
+  .navegacao__lista { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .navegacao__link {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .7rem;
+    font-weight: 500; text-decoration: none; border-radius: var(--raio);
+  }
+  .navegacao__link:hover { text-decoration: underline; }
+  @media (max-width: 47.99rem) {
+    .cabecalho[data-menu="fechado"] .navegacao { display: none; }
+    .cabecalho[data-menu="aberto"] .navegacao__lista { flex-direction: column; padding-block: var(--espaco-1) var(--espaco-2); }
+    .cabecalho[data-menu="aberto"] .navegacao__link { width: 100%; font-size: var(--escala-1); border-block-end: 1px solid var(--linha); border-radius: 0; }
+  }
+  @media (min-width: 48rem) {
+    .cabecalho { flex-wrap: nowrap; padding-inline: var(--espaco-4); }
+    .cabecalho__menu { display: none; }
+    .navegacao { flex-basis: auto; order: 2; }
+    .cabecalho__cta { order: 3; }
+  }
+}

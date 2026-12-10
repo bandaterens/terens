@@ -1,0 +1,12 @@
+@layer componentes {
+  .botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3rem; padding: .75rem 1.4rem; border-radius: var(--raio); border: 2px solid currentColor;
+    font-weight: 700; text-decoration: none; cursor: pointer;
+    transition: background-color var(--duracao), color var(--duracao);
+  }
+  .botao--principal { background: var(--amarelo); color: var(--grafite); border-color: var(--amarelo); }
+  .botao--principal:hover { background: var(--papel); border-color: var(--papel); }
+  .botao--secundario { color: var(--papel); border-color: color-mix(in srgb, var(--papel) 55%, transparent); }
+  .botao--secundario:hover { border-color: var(--papel); }
+}

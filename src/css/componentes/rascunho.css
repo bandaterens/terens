@@ -1,0 +1,5 @@
+@layer componentes {
+  /* Só aparece no modo rascunho (uso local). A faixa rola com a página: o cabeçalho fixo fica no topo. */
+  .faixa-rascunho { padding: .35rem 1rem; background: repeating-linear-gradient(-45deg, #B3261E 0 12px, #8C1D18 12px 24px); color: #fff; font-weight: 700; font-size: .875rem; text-align: center; }
+  .pendente { display: inline-block; margin-inline-start: .4rem; padding: 0 .45rem; border-radius: .3rem; background: #B3261E; color: #fff; font-size: .6875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; line-height: 1.6; }
+}

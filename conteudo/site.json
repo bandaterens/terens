@@ -1,0 +1,108 @@
+{
+  "revisao": {
+    "aprovado_por": null,
+    "em": null,
+    "nota": "Classificação inicial do Claude Code (T02) a partir do inventário. A publicação exige revisão humana registrada aqui."
+  },
+  "idioma": "pt-BR",
+  "nome": {
+    "status": "aprovado",
+    "fonte": "[Wallancy] [IG] [FB] [YT]",
+    "completo": "Banda Teréns",
+    "curto": "Teréns"
+  },
+  "titulo": {
+    "status": "aprovado",
+    "fonte": "nome + cidade confirmados",
+    "texto": "Teréns | Banda de Brazópolis (MG)"
+  },
+  "descricao": {
+    "status": "aprovado",
+    "fonte": "bio do Instagram + cidade e início confirmados",
+    "texto": "Banda Teréns, de Brazópolis (MG): do maracatu ao pop nacional, do samba à nova MPB. Música ao vivo desde 2018."
+  },
+  "endereco": {
+    "status": "pendente",
+    "fonte": "inventário, decisão 18",
+    "url": "https://bandaterens.github.io/",
+    "nota": "Organização e hospedagem ainda não criadas nem validadas. Sem endereço aprovado não há canonical, og:url nem sitemap."
+  },
+  "cidade": {
+    "status": "aprovado",
+    "fonte": "[Wallancy] [FB]",
+    "texto": "Brazópolis (MG)",
+    "regiao": "Sul de Minas"
+  },
+  "inicio": {
+    "status": "aprovado",
+    "fonte": "[Wallancy] [FB]",
+    "ano": 2018
+  },
+  "generos": {
+    "status": "aprovado",
+    "fonte": "bio do Instagram [IG]",
+    "lista": [
+      "Maracatu",
+      "Pop nacional",
+      "Samba",
+      "Nova MPB"
+    ]
+  },
+  "marca": {
+    "principal": {
+      "id": "logo-principal",
+      "status": "aprovado",
+      "fonte": "Terens_Logo_Vetorizado.zip (T02)",
+      "midia": "logo-grafite",
+      "nota": "O item de conteúdo está decidido; a liberação depende do acervo (aprovação visual da banda)."
+    },
+    "alternativa": {
+      "id": "logo-alternativa",
+      "status": "aprovado",
+      "fonte": "Terens_Logo_Vetorizado.zip (T02)",
+      "midia": "logo-amarelo"
+    }
+  },
+  "direcao": {
+    "id": "direcao",
+    "status": "aprovado",
+    "fonte": "Decisão do Wallancy (ajuste T04, 10/12/2026): A+C aprovada como base; A descartada.",
+    "escolhida": "ac",
+    "estudos": [
+      "ac"
+    ],
+    "nomes": {
+      "ac": "A+C · Palco e Um milhão de janelas"
+    }
+  },
+  "redes": [
+    {
+      "id": "instagram",
+      "status": "aprovado",
+      "fonte": "[IG]",
+      "rotulo": "Instagram",
+      "url": "https://www.instagram.com/bandaterens/"
+    },
+    {
+      "id": "youtube",
+      "status": "aprovado",
+      "fonte": "[YT]",
+      "rotulo": "YouTube",
+      "url": "https://www.youtube.com/@BandaTer%C3%A9ns"
+    },
+    {
+      "id": "facebook",
+      "status": "aprovado",
+      "fonte": "[FB]",
+      "rotulo": "Facebook",
+      "url": "https://www.facebook.com/bandaterens"
+    }
+  ],
+  "contato": {
+    "status": "aprovado",
+    "fonte": "[Wallancy] contato para shows; T02 §7 (contato autorizado da banda) · T04: Kikuchi identificado somente como baixista",
+    "responsavel": "Bruno Kikuchi",
+    "whatsapp": "5535998579312",
+    "nota": "T04 final: o número não aparece na interface, no rodapé, em metadados nem em dados estruturados; só no link do WhatsApp montado pelo formulário. em_dados_estruturados continua false."
+  }
+}
