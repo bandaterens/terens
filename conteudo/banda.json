@@ -18,12 +18,12 @@
   },
   "integrantes": [
     {
-      "id": "wallancy",
+      "id": "fabio",
       "status": "aprovado",
       "fonte": "[Wallancy] [IG]",
-      "nome": "Wallancy Raniery",
-      "funcao": "voz e violão",
-      "instagram": "wallancy_raniery"
+      "nome": "Fabio Castro",
+      "funcao": "bateria",
+      "instagram": "fabiocastrooff"
     },
     {
       "id": "gabriel",
@@ -34,14 +34,6 @@
       "instagram": "ogabrieldeoliveira"
     },
     {
-      "id": "ramiro",
-      "status": "aprovado",
-      "fonte": "[Wallancy] [IG]",
-      "nome": "Ramiro Valim",
-      "funcao": "voz e guitarra",
-      "instagram": "ramirovalim"
-    },
-    {
       "id": "bruno",
       "status": "aprovado",
       "fonte": "[Wallancy] [IG]",
@@ -50,12 +42,20 @@
       "instagram": "brunokikuchi"
     },
     {
-      "id": "fabio",
+      "id": "wallancy",
       "status": "aprovado",
       "fonte": "[Wallancy] [IG]",
-      "nome": "Fabio Castro",
-      "funcao": "bateria",
-      "instagram": "fabiocastrooff"
+      "nome": "Wallancy Raniery",
+      "funcao": "voz e violão",
+      "instagram": "wallancy_raniery"
+    },
+    {
+      "id": "ramiro",
+      "status": "aprovado",
+      "fonte": "[Wallancy] [IG]",
+      "nome": "Ramiro Valim",
+      "funcao": "voz e guitarra",
+      "instagram": "ramirovalim"
     }
   ]
 }

@@ -47,7 +47,7 @@ for (const modo of ['previa', 'rascunho']) {
     assert.ok(!/Um milhão de janelas/.test(t), 'janelas não explicadas');
     assert.ok(!/pendente|rascunho|estudo|autoriza|crédito pendente|\b\d+\s*\/\s*\d+\b|\d+ de \d+/i.test(t), 'sem marcas internas ou contadores');
     assert.ok(!/Por onde a Teréns|Contato para shows|Conversar no WhatsApp|O YouTube só|Do maracatu/.test(t), 'sem frases que não são da banda na tela');
-    assert.match(t, /Wallancy Raniery voz e violão Gabriel de Oliveira voz e percussão Ramiro Valim voz e guitarra Bruno Kikuchi baixo Fabio Castro bateria/);
+    assert.match(t, /Fabio Castro bateria Gabriel de Oliveira voz e percussão Bruno Kikuchi baixo Wallancy Raniery voz e violão Ramiro Valim voz e guitarra/);
     assert.ok(!/\shref="\/|\ssrc="\//.test(h), 'caminhos relativos (GitHub Pages)');
     assert.ok(!/autoplay/.test(h), 'nada toca sozinho');
     assert.equal((h.match(/class="janela janela--/g) ?? []).length, 29, 'registros: todas as fotos menos as duplicadas (e a da capa)');
