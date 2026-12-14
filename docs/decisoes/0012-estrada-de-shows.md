@@ -7,8 +7,8 @@ dia (AfroBraz, ver abaixo).
 guiado pela posição real das cidades. O percurso aprovado por Wallancy Raniery tem cinco cidades e 21
 registros: Brazópolis (12, começando obrigatoriamente pelo Sideral), Santa Rita do Sapucaí (1), Itajubá (3),
 São Bento do Sapucaí (3), Paraisópolis (1) e o retorno a Brazópolis com o AfroBraz, a última parada.
-O Tarta ficou fora (nome oficial não confirmado). O Festival Revelando São Bento, que estava na lista
-anterior, não faz parte do percurso aprovado e saiu.
+O Tarta ficou fora (nome oficial não confirmado). Em São Bento, o terceiro evento é o Revelando São Bento
+(corrigido em 14/12/2026, ver abaixo).
 
 **Decisões.**
 - Três partes separadas: os dados (`conteudo/lugares.json`: `cidades`, `lista` em ordem de percurso com a
@@ -19,7 +19,7 @@ anterior, não faz parte do percurso aprovado e saiu.
   guarda a grafia antiga em `nota`): Sideral Café → Sideral; Bar do Dito Cavichi → Bar do Dito Kavick;
   Brother’s Adega → Brothers Adega; Food Fest de Brazópolis → Food Fest;
   Praça da Matriz → Praça Matriz; Lar da Criança Monsenhor Noronha → Lar da Criança; Bloco da Barra →
-  Bloco na Barra. Novos: VIZZ Festival, Réveillon de São Bento, Loja do Alemão. O antigo "Afro Braz" passou a ser AfroBraz, a última parada.
+  Bloco na Barra. Novos: VIZZ Festival, Loja do Alemão. O antigo "Afro Braz" passou a ser AfroBraz, a última parada.
 - **Computador (a partir de 960 px):** um mapa em SVG, mais largo que o texto (até 70rem). As cidades estão
   nas posições reais, com o leste–oeste levemente esticado para acomodar os nomes. O teste de direções
   confere que, entre quaisquer duas cidades, o rumo desenhado fica a até 35° do real. Brazópolis é um laço
@@ -51,3 +51,8 @@ e não Frobraz. O AfroBraz é um único evento, então a ocorrência duplicada (
 agrupamento de Brazópolis saiu, e ele ficou só como a última parada, no retorno a Brazópolis. O percurso
 passou a ter 21 registros. A cartografia, as animações e a identidade visual não mudaram; o ponto que a
 duplicata ocupava no laço de Brazópolis apenas deixou de existir.
+
+**Correção (14/12/2026).** Wallancy Raniery corrigiu uma informação histórica: em São Bento do Sapucaí, o
+evento é o **Revelando São Bento**, e não "Réveillon de São Bento". O nome e o identificador mudaram
+(`reveillon-sao-bento` → `revelando-sao-bento`, também nas chaves da composição). A posição no mapa, a
+sequência do percurso, as conexões e a identidade visual não mudaram.

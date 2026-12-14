@@ -7,7 +7,7 @@ import { GEO, etapasDoPercurso, cartografia, quebrar } from '../../src/secoes/ca
 
 const lugares = JSON.parse(fs.readFileSync(new URL('../../conteudo/lugares.json', import.meta.url), 'utf8'));
 
-test('dados: 21 registros aprovados, cada um numa das cinco cidades; Tarta e Revelando fora', () => {
+test('dados: 21 registros aprovados, cada um numa das cinco cidades; Tarta fora', () => {
   assert.equal(lugares.lista.length, 21);
   assert.equal(lugares.cidades.length, 5);
   const cidades = new Set(lugares.cidades.map((c) => c.id));
@@ -15,7 +15,10 @@ test('dados: 21 registros aprovados, cada um numa das cinco cidades; Tarta e Rev
     assert.equal(l.status, 'aprovado', l.id);
     assert.ok(cidades.has(l.cidade), `${l.id}: cidade ${l.cidade}`);
   }
-  assert.ok(!lugares.lista.some((l) => /tarta|revelando/i.test(`${l.id} ${l.nome}`)));
+  assert.ok(!lugares.lista.some((l) => /tarta/i.test(`${l.id} ${l.nome}`)));
+  // Em São Bento, o evento é o Revelando São Bento (correção de 14/12/2026), e não um réveillon.
+  assert.equal(lugares.lista.find((l) => l.id === 'revelando-sao-bento')?.nome, 'Revelando São Bento');
+  assert.ok(!lugares.lista.some((l) => /r[eé]veillon/i.test(`${l.id} ${l.nome}`)));
   assert.equal(lugares.lista[0].id, 'sideral');
   assert.equal(lugares.lista.at(-1).id, 'afrobraz');
   // AfroBraz é um único evento (correção de 10/12/2026): aparece uma vez só, no fim; "Frobraz" não existe.

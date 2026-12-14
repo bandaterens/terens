@@ -9,7 +9,7 @@ const PERCURSO = [
   ['Brazópolis, MG', ['Sideral', 'Central Bar', 'Cervejaria Seu Bento', 'Bar do Dito Kavick', 'Brothers Adega', 'Sítio Colibri', 'Carnabraz', 'Festival Romeu e Julieta', 'Food Fest', 'Música na Praça', 'Praça Matriz', 'Lar da Criança']],
   ['Santa Rita do Sapucaí, MG', ['Picoos Bar']],
   ['Itajubá, MG', ['Espaço Goma', 'Jybaa', 'VIZZ Festival']],
-  ['São Bento do Sapucaí, SP', ['Bar do Tião', 'Bloco na Barra', 'Réveillon de São Bento']],
+  ['São Bento do Sapucaí, SP', ['Bar do Tião', 'Bloco na Barra', 'Revelando São Bento']],
   ['Paraisópolis, MG', ['Loja do Alemão']],
   ['Retorno a Brazópolis, MG', ['AfroBraz']],
 ];

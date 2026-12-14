@@ -186,11 +186,12 @@
       "nota": "Nome como está no percurso aprovado (antes: Bloco da Barra)."
     },
     {
-      "id": "reveillon-sao-bento",
+      "id": "revelando-sao-bento",
       "status": "aprovado",
       "fonte": "percurso aprovado por Wallancy Raniery (Evolução da Estrada de Shows, 10/12/2026)",
-      "nome": "Réveillon de São Bento",
-      "cidade": "sao-bento"
+      "nome": "Revelando São Bento",
+      "cidade": "sao-bento",
+      "nota": "Nome corrigido por Wallancy Raniery em 14/12/2026 (antes: Réveillon de São Bento)."
     },
     {
       "id": "loja-do-alemao",
